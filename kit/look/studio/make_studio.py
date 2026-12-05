@@ -4,6 +4,7 @@
 
     python3 -I make_studio.py [--constants ../ViewConstants.h] [--room <source room .hdr>] [--out .] [--top-mm 40]
     python3 -I make_studio.py --setup <name> [--out out/<name>]     a lighting setup's two maps (setups.py)
+    python3 -I make_studio.py --index                                writes setups/index.json, the setups' names
 
 - studio_fill.hdr: the fill, kFill all around and kFillZenith within kFillZenithDeg of straight up, and below the
   horizon the lit paper (kFloorAlbedo under the fill and the key). Blender's world; the preview's diffuse light.
@@ -18,6 +19,7 @@ scaled, not lifted, and its contrast squeezed, so chrome keeps its dark and brig
 one main light. Below the horizon it is neutral grey: tinted, every chrome rim looking down showed a thin colored line.
 """
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -28,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from constants import read_constants  # noqa: E402
 from hdr import LUMA, directions, read_hdr, write_hdr  # noqa: E402
-from setups import load_setup, paint  # noqa: E402
+from setups import SETUPS, load_setup, names, paint  # noqa: E402
 
 W, H = 2048, 1024
 SETUP_W, SETUP_H = 1024, 512   # a setup's lights are smooth: half size is enough, and about 2 MB a map
@@ -85,9 +87,14 @@ def main():
     ap.add_argument("--constants", default=str(here.parent / "ViewConstants.h"))
     ap.add_argument("--room", help="a 2048 x 1024 studio .hdr to make studio_room.hdr from")
     ap.add_argument("--setup", help="make this lighting setup's maps (setups/<name>.json) instead of pedal-top's")
+    ap.add_argument("--index", action="store_true", help="write setups/index.json (the viewer reads it)")
     ap.add_argument("--out", help="where the maps go: this folder, or out/<setup> with --setup")
     ap.add_argument("--top-mm", type=float, default=40.0, help="the object's height: where its face sits")
     a = ap.parse_args()
+    if a.index:
+        (SETUPS / "index.json").write_text(json.dumps(names()) + "\n")
+        print(f"make_studio: wrote setups/index.json: {', '.join(names())}")
+        return
     if a.setup:
         make_setup(a, here)
         return

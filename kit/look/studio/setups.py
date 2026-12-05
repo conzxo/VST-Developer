@@ -13,7 +13,7 @@ lights. Directions are the viewer's (glTF axes, camera looking down -Y, the fram
   (`intensity` W/sr, `size_deg` seen from the object, `distance_m` away), in the reflect map and on the paper only.
 
 strip, scrim and disc go into both maps: the fill (the soft light) and the reflect (what metal mirrors). A light's
-radiance is one number, or [r, g, b] for a colored light. pedal-top.json is today's studio (`"builtin": true`): its
+radiance is one number: setups differ in brightness and shape, never in color. pedal-top.json is today's studio (`"builtin": true`): its
 numbers are ViewConstants.h's and its maps are this folder's, made by make_studio.py with no --setup.
 """
 import json

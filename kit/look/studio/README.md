@@ -37,7 +37,7 @@ a family of finishes, are files in `setups/`:
 | `pedal-top` | one soft key up and left, a dim fill, the room | matte paint, cast metal, pedals |
 | `clean-product` | two tall strips left and right, a scrim above with a falloff | chrome, glossy metal, brushed aluminum |
 | `glossy-plastic` | one large soft light behind and above, dark sides | glossy plastic, soft rubber |
-| `warm-studio` | a warm key and fill, a darker room | wood, warm paint, cream plastic |
+| `soft-studio` | a soft key and fill, a darker room | wood, painted panels, matte plastic |
 | `dark-stage` | low light, two rim strips behind | black gear, lit screens and LEDs |
 
 A look picks one with `"light": "<setup>"` in its `look.json`. Its maps are made on demand, in seconds, with no
@@ -48,7 +48,7 @@ download, into `out/<setup>/` (not kept in the kit):
 A setup file: `name`, `says`, `suits`, `backdrop` (sRGB), `fill` (the radiance all round), `room` (`generated`: this
 folder's room), `room_scale`, and `lights`. A light is a `strip` (`along`, `length_deg`, `width_deg`), a `scrim`
 (`size_deg`, `falloff`), a `disc` (`size_deg`) or the one `key` (`size_deg`, `intensity`, `distance_m`, `shadow`:
-true), each with `dir` (the way its light travels, as `kKeyLightDir`) and `radiance` (one number or `[r, g, b]`). The
+true), each with `dir` (the way its light travels, as `kKeyLightDir`) and `radiance` (one number: setups differ in brightness and shape, never in color). The
 key is the one light the renderers place, for the soft shadow; the rest live in the maps. `setups.py` explains each.
 
 Needs Python 3.9+ with numpy and Pillow: `python3 -m pip install numpy pillow`.

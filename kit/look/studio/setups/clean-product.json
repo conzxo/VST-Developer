@@ -10,7 +10,7 @@
   "backdrop": [
     0.93,
     0.93,
-    0.94
+    0.93
   ],
   "fill": 0.3,
   "room": "generated",
@@ -52,12 +52,23 @@
       "kind": "scrim",
       "dir": [
         0.0,
-        -0.8984,
-        -0.4392
+        -0.9404,
+        -0.3401
       ],
-      "size_deg": 90,
+      "size_deg": 60,
+      "falloff": 0.9,
+      "radiance": 1.0
+    },
+    {
+      "kind": "scrim",
+      "dir": [
+        -0.3003,
+        -0.4504,
+        0.8408
+      ],
+      "size_deg": 70,
       "falloff": 0.6,
-      "radiance": 0.6
+      "radiance": 0.7
     },
     {
       "kind": "key",

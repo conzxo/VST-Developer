@@ -20,6 +20,7 @@ import { loadConstants } from './constants.js';
 import { VIEWS, fitDistance as fitFor } from './views.js';
 import { knobDrag, toggleNext, hitTest, faderOffset, keyTip, wheelTurn, stepValue, ledLit } from './controls.js';
 import { createBridge } from './bridge.js';
+import { loadSetup, missingMaps } from './setup.js';
 
 const query = new URLSearchParams(location.search);
 const PLUGIN = query.has('plugin') || document.documentElement.dataset.host === 'plugin';
@@ -33,11 +34,13 @@ const look = await fetch(fresh(LOOK_URL), { cache: 'no-store' }).then((r) => {
 });
 const MODEL = new URL(look.model, LOOK_URL), CONTROLS = look.controls ? new URL(look.controls, LOOK_URL) : null;
 const STUDIO = new URL('../studio/', import.meta.url);
+// The light the look names (setup.js): its two maps, its key and its backdrop. No light is pedal-top, today's studio.
+const LIGHT = await loadSetup(look, C, { studioURL: STUDIO, fetchJSON: (u) => fetch(fresh(u), { cache: 'no-store' }).then((r) => r.json()) });
 const AO_SKIP = look.aoSkip ?? ['toggle_', 'footswitch_'];
 
-const FOV = C.kFovYDeg, MARGIN = C.kFitMargin, BACKDROP = C.kBackdropSRGB;
-const KEY_DIR = new THREE.Vector3(...C.kKeyLightDir).normalize(), KEY_D = C.kKeyDistanceM;
-const KEY_R = KEY_D * Math.sin(THREE.MathUtils.degToRad(C.kKeySizeDeg) / 2), KEY_I = C.kKeyIntensity;
+const FOV = C.kFovYDeg, MARGIN = C.kFitMargin, BACKDROP = LIGHT.backdrop;
+const KEY_DIR = new THREE.Vector3(...LIGHT.key.dir).normalize(), KEY_D = LIGHT.key.distanceM;
+const KEY_R = KEY_D * Math.sin(THREE.MathUtils.degToRad(LIGHT.key.sizeDeg) / 2), KEY_I = LIGHT.key.intensity;
 const IBL = C.kIblStrength, FLOOR = C.kFloorAlbedo;
 const FADE = [0.15, 0.45];        // the paper turns into the backdrop between these radii (m), past the top view's edge
 const SHADOW_REACH = 0.14;        // the key's shadow map covers this far (m) round the object's top at its distance
@@ -64,7 +67,7 @@ THREE.ShaderChunk.lights_fragment_maps = THREE.ShaderChunk.lights_fragment_maps.
   'iblIrradiance += max( shGetIrradianceAt( inverseTransformDirection( geometryNormal, viewMatrix ), uStudioSH ), 0.0 );');
 const useStudioSH = (sh) => { sh.uniforms.uStudioSH = studioSH; };
 
-// The key: a softbox, a sphere of radius KEY_R, KEY_D from the object's top back along kKeyLightDir. three.js lights a
+// The key: a softbox, a sphere of radius KEY_R, KEY_D from the object's top back along the setup's key direction. three.js lights a
 // surface from it as from a point at its center (candela = Blender's watts / 4 pi) and its size goes into the shadows
 // (PCSS below). Its shine is the disc in studio_reflect.hdr, so the key itself adds none: a point's highlight on metal
 // would be a pinpoint, where a softbox is what real chrome mirrors.
@@ -241,7 +244,16 @@ function follow() {
 // the fill with the key's disc, is what every reflection shows. Both at kIblStrength. Directions as three.js reads the
 // map: u = atan2(z, x) / 2 pi + 0.5, row 0 the zenith.
 const rgbe = new RGBELoader().setDataType(THREE.FloatType);
-const maps = Promise.all(['studio_fill.hdr', 'studio_reflect.hdr'].map((f) => rgbe.loadAsync(String(new URL(f, STUDIO)))));
+const maps = Promise.all([LIGHT.fill, LIGHT.reflect].map((u) => rgbe.loadAsync(String(u)))).catch((e) => {
+  // A setup's maps are made on demand: say the command, don't leave a blank window.
+  const note = document.createElement('p');
+  note.id = 'kit-error';
+  note.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;margin:0;padding:12px;font:14px system-ui;'
+    + 'background:#fff;color:#111;border-radius:6px;z-index:10';
+  note.textContent = LIGHT.name === 'pedal-top' ? `The studio's light files didn't load: ${e.message}` : missingMaps(LIGHT.name);
+  document.body.append(note);
+  throw e;
+});
 function diffuse(fill) {
   const { data, width: w, height: h } = fill.image;
   const sh = new Float64Array(27), cosAz = new Float64Array(w), sinAz = new Float64Array(w);
@@ -659,7 +671,7 @@ function settled() {
 }
 
 window.kit = { THREE, renderer, scene, camera, orbit, render, frame, view, follow, setBackdrop, settle, fitDistance,
-               views: VIEWS, constants: C, look, bridge, SETTLE, setValue, get controls() { return controlList; },
+               views: VIEWS, constants: C, look, light: LIGHT, bridge, SETTLE, setValue, get controls() { return controlList; },
                get object() { return object; } };
 
 resize();

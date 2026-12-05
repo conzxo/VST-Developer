@@ -1,0 +1,366 @@
+{
+  "note": "Named finishes for a face's parts (docs: kit/look/README.md). Numbers are glTF's: roughness, metallic, clearcoat (coat), sheen, anisotropy. A finish's color is the user's; the rest is the starting point. map names a tiling map in maps/ (make_maps.py).",
+  "parts": [
+    "face",
+    "panel",
+    "knob-head",
+    "knob-skirt",
+    "button",
+    "button-mask",
+    "switch",
+    "switch-bat",
+    "slider-head",
+    "slider-rail",
+    "keyboard-bed",
+    "key",
+    "end-cheek",
+    "side-panel",
+    "trim",
+    "pad"
+  ],
+  "finishes": {
+    "soft-touch-rubber": {
+      "family": "rubber",
+      "roughness": 0.85,
+      "metallic": 0,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0.3,
+      "sheen_roughness": 0.5,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#1c1c1c",
+      "parts": [
+        "knob-head",
+        "button-mask",
+        "pad"
+      ],
+      "best_in": [
+        "glossy-plastic",
+        "pedal-top"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "molded-rubber": {
+      "family": "rubber",
+      "roughness": 0.7,
+      "metallic": 0,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0.15,
+      "sheen_roughness": 0.5,
+      "anisotropy": 0,
+      "map": "stipple",
+      "color": "#202020",
+      "parts": [
+        "button-mask",
+        "knob-head"
+      ],
+      "best_in": [
+        "pedal-top",
+        "soft-studio"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "glossy-plastic": {
+      "family": "plastic",
+      "roughness": 0.12,
+      "metallic": 0,
+      "coat": 1,
+      "coat_roughness": 0.05,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#161616",
+      "parts": [
+        "face",
+        "knob-head",
+        "switch",
+        "slider-head"
+      ],
+      "best_in": [
+        "glossy-plastic",
+        "clean-product"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "satin-plastic": {
+      "family": "plastic",
+      "roughness": 0.4,
+      "metallic": 0,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#2a2a2a",
+      "parts": [
+        "face",
+        "knob-head",
+        "keyboard-bed"
+      ],
+      "best_in": [
+        "clean-product",
+        "dark-stage",
+        "glossy-plastic",
+        "pedal-top",
+        "soft-studio"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "textured-plastic": {
+      "family": "plastic",
+      "roughness": 0.6,
+      "metallic": 0,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": "grain",
+      "color": "#242424",
+      "parts": [
+        "face",
+        "keyboard-bed",
+        "switch"
+      ],
+      "best_in": [
+        "pedal-top"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "piano-gloss": {
+      "family": "plastic",
+      "roughness": 0.05,
+      "metallic": 0,
+      "coat": 1,
+      "coat_roughness": 0.05,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#0e0e0e",
+      "parts": [
+        "key",
+        "end-cheek",
+        "trim"
+      ],
+      "best_in": [
+        "clean-product",
+        "dark-stage"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "polished-chrome": {
+      "family": "metal",
+      "roughness": 0.06,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#d3d8da",
+      "parts": [
+        "knob-head",
+        "switch-bat",
+        "trim"
+      ],
+      "best_in": [
+        "clean-product"
+      ],
+      "source": "physicallybased.info (CC0): Chromium [0.654, 0.685, 0.701]"
+    },
+    "brushed-aluminum": {
+      "family": "metal",
+      "roughness": 0.3,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0.8,
+      "map": "brushed",
+      "color": "#f5f6f6",
+      "parts": [
+        "face",
+        "panel",
+        "knob-head",
+        "slider-head",
+        "slider-rail"
+      ],
+      "best_in": [
+        "clean-product"
+      ],
+      "source": "physicallybased.info (CC0): Aluminum [0.916, 0.923, 0.924]"
+    },
+    "bead-blasted-aluminum": {
+      "family": "metal",
+      "roughness": 0.55,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#f5f6f6",
+      "parts": [
+        "face",
+        "panel"
+      ],
+      "best_in": [
+        "clean-product",
+        "pedal-top"
+      ],
+      "source": "physicallybased.info (CC0): Aluminum [0.916, 0.923, 0.924]"
+    },
+    "anodized-aluminum": {
+      "family": "metal",
+      "roughness": 0.35,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#5a6470",
+      "parts": [
+        "knob-head",
+        "button",
+        "side-panel"
+      ],
+      "best_in": [
+        "clean-product"
+      ],
+      "source": "Aluminum, dyed: the color is the user's"
+    },
+    "stainless-steel": {
+      "family": "metal",
+      "roughness": 0.25,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#d6d1cb",
+      "parts": [
+        "button",
+        "slider-head",
+        "slider-rail",
+        "switch-bat"
+      ],
+      "best_in": [
+        "clean-product"
+      ],
+      "source": "physicallybased.info (CC0): Stainless Steel [0.669, 0.639, 0.598]"
+    },
+    "brass": {
+      "family": "metal",
+      "roughness": 0.2,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#f5e4ae",
+      "parts": [
+        "knob-head",
+        "trim"
+      ],
+      "best_in": [
+        "soft-studio"
+      ],
+      "source": "physicallybased.info (CC0): Brass [0.91, 0.778, 0.423]"
+    },
+    "painted-metal": {
+      "family": "metal",
+      "roughness": 0.5,
+      "metallic": 0,
+      "coat": 0.2,
+      "coat_roughness": 0.3,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#2b2b2b",
+      "parts": [
+        "face",
+        "panel"
+      ],
+      "best_in": [
+        "pedal-top"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "knurled-metal": {
+      "family": "metal",
+      "roughness": 0.3,
+      "metallic": 1,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": null,
+      "color": "#f5f6f6",
+      "parts": [
+        "knob-skirt",
+        "switch"
+      ],
+      "best_in": [
+        "clean-product"
+      ],
+      "source": "physicallybased.info (CC0): Aluminum [0.916, 0.923, 0.924]; the knurl is geometry"
+    },
+    "oiled-wood": {
+      "family": "wood",
+      "roughness": 0.55,
+      "metallic": 0,
+      "coat": 0,
+      "coat_roughness": 0,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": "wood",
+      "color": "#6b4428",
+      "parts": [
+        "side-panel",
+        "end-cheek"
+      ],
+      "best_in": [
+        "soft-studio"
+      ],
+      "source": "a starting point; the color is the user's"
+    },
+    "lacquered-wood": {
+      "family": "wood",
+      "roughness": 0.45,
+      "metallic": 0,
+      "coat": 0.6,
+      "coat_roughness": 0.2,
+      "sheen": 0,
+      "sheen_roughness": 0,
+      "anisotropy": 0,
+      "map": "wood",
+      "color": "#5c3a22",
+      "parts": [
+        "side-panel",
+        "end-cheek"
+      ],
+      "best_in": [
+        "soft-studio",
+        "clean-product"
+      ],
+      "source": "a starting point; the color is the user's"
+    }
+  }
+}

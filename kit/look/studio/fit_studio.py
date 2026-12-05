@@ -13,6 +13,9 @@ Then prints the numbers to paste into ViewConstants.h:
   kKeyIntensity  the key's candela: KEY_SHARE of that light at the face's center, kKeyDistanceM away along kKeyLightDir
   kFloorAlbedo   the paper's albedo: lit by both, just beside the object it shows the photo's backdrop (kBackdropSRGB)
 Choose TURN_DEG and KEY_SHARE by comparing renders with the photo: the key's share sets how dark the shadows are.
+
+With --setup <name>, the key is that lighting setup's (setups/<name>.json, or in --setups): its direction and distance
+are read from the file, and the fitted intensity is written back into its key. ViewConstants.h is left alone.
 """
 import argparse
 import json
@@ -26,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from constants import read_constants  # noqa: E402
 from hdr import LUMA, read_hdr, write_hdr  # noqa: E402
+from setups import SETUPS, load_setup  # noqa: E402
 
 
 def main():
@@ -40,6 +44,8 @@ def main():
     ap.add_argument("--constants", default=str(here.parent / "ViewConstants.h"))
     ap.add_argument("--top-mm", type=float, default=40.0)
     ap.add_argument("--half-width-mm", type=float, default=47.5)
+    ap.add_argument("--setup", help="fit this lighting setup's key, and write it into the setup's file")
+    ap.add_argument("--setups", default=str(SETUPS), help="the folder of setup files")
     a = ap.parse_args()
     if not 0.0 <= a.key_share < 1.0 or not 0.0 < a.albedo <= 1.0:
         ap.exit(2, "fit_studio: KEY_SHARE is 0 to just under 1, and --albedo is above 0 and at most 1\n")
@@ -59,9 +65,13 @@ def main():
     up = float(((img @ LUMA) * np.where(el > 0, weight, 0.0)[:, None]).sum())
     face_light = math.pi * (face + 0.04) / a.albedo
     strength = (1 - a.key_share) * face_light / up
-    kdir = np.array(c["kKeyLightDir"], float)
+    setup = load_setup(a.setup, a.setups) if a.setup else None
+    if setup and setup.get("builtin"):
+        ap.exit(2, f"fit_studio: {a.setup} is ViewConstants.h's; fit it without --setup\n")
+    key_light = next(l for l in setup["lights"] if l["kind"] == "key") if setup else None
+    kdir = np.array(key_light["dir"] if setup else c["kKeyLightDir"], float)
     kdir /= np.linalg.norm(kdir)
-    dist = c["kKeyDistanceM"]
+    dist = key_light["distance_m"] if setup else c["kKeyDistanceM"]
     key = a.key_share * face_light * dist * dist / -kdir[1]
     top = a.top_mm / 2000.0
     key_pos = np.array([0.0, top, 0.0]) - kdir * dist
@@ -76,6 +86,10 @@ def main():
     print(f"  kIblStrength  = {strength:.4f}")
     print(f"  kKeyIntensity = {key:.4f}")
     print(f"  kFloorAlbedo  = {paper:.4f}")
+    if setup:
+        key_light["intensity"] = round(key, 4)
+        Path(a.setups, f"{a.setup}.json").write_text(json.dumps(setup, indent=2) + "\n")
+        print(f"  wrote the key's intensity {key:.4f} into {a.setup}.json")
 
 
 if __name__ == "__main__":

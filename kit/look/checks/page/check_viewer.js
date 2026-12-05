@@ -23,10 +23,10 @@ export default async function check() {
 
     // the page opens on the studio's backdrop, and its CSS matches the canvas from the first frame
     k.setBackdrop('backdrop');
-    const want = k.constants.kBackdropSRGB.map((c) => Math.round(c * 255));
+    const want = (k.light?.backdrop ?? k.constants.kBackdropSRGB).map((c) => Math.round(c * 255));
     const got = {}; scene.background.getRGB(got, THREE.SRGBColorSpace);
     const bg = [got.r, got.g, got.b].map((c) => Math.round(c * 255));
-    t(bg.every((c, i) => Math.abs(c - want[i]) <= 1), `the backdrop is ${bg}, not kBackdropSRGB ${want}`);
+    t(bg.every((c, i) => Math.abs(c - want[i]) <= 1), `the backdrop is ${bg}, not the light's backdrop ${want}`);
     const css = getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number);
     t(css.every((c, i) => Math.abs(c - want[i]) <= 1), `the page's own background is ${css}, not ${want}: it flashes`);
 
