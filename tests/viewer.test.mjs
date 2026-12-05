@@ -181,3 +181,50 @@ test('an LED lights while its control is on, or, lit "off-center", while it is a
   assert.equal(ledLit(0.75, 'off-center'), true);
   assert.equal(ledLit(0.25, 'off-center'), true);
 });
+
+// Task 4 (Plan 2c): the light a look names. setup.js is pure: it reads the setup files through fetchJSON.
+import { loadSetup, missingMaps } from '../kit/look/viewer/setup.js';
+import { parseConstants } from '../kit/look/viewer/constants.js';
+import { pathToFileURL } from 'node:url';
+
+const studioURL = pathToFileURL(fileURLToPath(new URL('../kit/look/studio/', import.meta.url)) + '/');
+const fetchJSON = async (url) => JSON.parse(readFileSync(fileURLToPath(url), 'utf8'));
+const C = parseConstants(readFileSync(new URL('../kit/look/ViewConstants.h', import.meta.url), 'utf8'));
+
+test('a look with no light gets pedal-top, with today\'s constants', async () => {
+  const s = await loadSetup({}, C, { studioURL, fetchJSON });
+  assert.equal(s.name, 'pedal-top');
+  assert.deepEqual(s.key.dir, C.kKeyLightDir);
+  assert.equal(s.key.intensity, C.kKeyIntensity);
+  assert.deepEqual(s.backdrop, C.kBackdropSRGB);
+  assert.match(String(s.fill), /\/studio\/studio_fill\.hdr$/);
+  assert.match(String(s.reflect), /\/studio\/studio_reflect\.hdr$/);
+});
+
+test('a look\'s light names its setup\'s maps, key and backdrop', async () => {
+  const file = JSON.parse(readFileSync(new URL('../kit/look/studio/setups/clean-product.json', import.meta.url), 'utf8'));
+  const key = file.lights.find((l) => l.kind === 'key');
+  const s = await loadSetup({ light: 'clean-product' }, C, { studioURL, fetchJSON });
+  assert.equal(s.name, 'clean-product');
+  assert.match(String(s.fill), /\/studio\/out\/clean-product\/studio_fill\.hdr$/);
+  assert.match(String(s.reflect), /\/studio\/out\/clean-product\/studio_reflect\.hdr$/);
+  assert.deepEqual(s.key, { dir: key.dir, sizeDeg: key.size_deg, intensity: key.intensity, distanceM: key.distance_m });
+  assert.deepEqual(s.backdrop, file.backdrop);
+});
+
+test('an unknown light lists the setups there are', async () => {
+  await assert.rejects(loadSetup({ light: 'clean-prodcut' }, C, { studioURL, fetchJSON }),
+    (e) => /No setup "clean-prodcut"/.test(e.message) && /clean-product/.test(e.message) && /pedal-top/.test(e.message));
+});
+
+test('missingMaps names the command that makes them', () => {
+  assert.match(missingMaps('soft-studio'), /soft-studio/);
+  assert.match(missingMaps('soft-studio'), /make_studio\.py --setup soft-studio/);
+});
+
+test('the viewer takes its light from setup.js, not straight from the constants', () => {
+  const src = readFileSync(new URL('../kit/look/viewer/viewer.js', import.meta.url), 'utf8');
+  assert.ok(!src.includes('C.kKeyLightDir'), 'no kKeyLightDir in viewer.js');
+  assert.match(src, /import \{ loadSetup, missingMaps \} from '\.\/setup\.js'/);
+  assert.match(src, /missingMaps\(/);
+});

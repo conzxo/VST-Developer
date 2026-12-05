@@ -93,3 +93,39 @@ test('build.sh builds the app and the VST3', { skip: !build && 'set IPLUG2_DIR a
   assert.ok(existsSync(join(dir, 'out/KitPedal.vst3')), 'vst3');
   assert.ok(existsSync(join(dir, 'out/KitPedal.app/Contents/Resources/web/viewer/viewer.js')), 'the page in the app');
 });
+
+// Plan 2c: a look that names a lighting setup takes that setup's maps into the bundle, and only those.
+import { cpSync, writeFileSync } from 'node:fs';
+import { NEEDS_NUMPY, py } from './helpers/python.mjs';
+
+const lookWithLight = (light, { made }) => {
+  const dir = join(mkdtempSync(join(tmpdir(), 'look-')), 'with space');
+  cpSync(LOOK, dir, { recursive: true, filter: (f) => !/plugin-window[\\/]build|studio[\\/]out|__pycache__|shots/.test(relative(LOOK, f)) });
+  const look = JSON.parse(readFileSync(join(dir, 'look.json'), 'utf8'));
+  writeFileSync(join(dir, 'look.json'), JSON.stringify({ ...look, light }));
+  if (made) {
+    const r = py([join(dir, 'studio', 'make_studio.py'), '--setup', light]);
+    assert.equal(r.status, 0, r.stderr);
+  }
+  return dir;
+};
+
+test('staging a look with a setup copies only that setup\'s maps', { skip: !hasCmake ? 'needs cmake' : NEEDS_NUMPY }, () => {
+  const look = lookWithLight('clean-product', { made: true });
+  py([join(look, 'studio', 'make_studio.py'), '--setup', 'soft-studio']);   // another setup's maps, not to be staged
+  const out = join(mkdtempSync(join(tmpdir(), 'web-')), 'web');
+  const run = spawnSync('cmake', [`-DLOOK=${look}`, `-DOUT=${out}`, '-P', join(PW, 'stage-web.cmake')], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const staged = walk(out).map((f) => relative(out, f).split(sep).join('/'));
+  for (const f of ['studio/out/clean-product/studio_fill.hdr', 'studio/out/clean-product/studio_reflect.hdr',
+    'studio/setups/clean-product.json', 'studio/setups/index.json']) assert.ok(staged.includes(f), f);
+  assert.deepEqual(staged.filter((f) => /studio\/out\/(?!clean-product\/)/.test(f) || /setups\/(?!clean-product|index)/.test(f)), []);
+});
+
+test('staging stops when the setup\'s maps aren\'t made, and says the command', { skip: !hasCmake && 'needs cmake' }, () => {
+  const look = lookWithLight('clean-product', { made: false });
+  const out = join(mkdtempSync(join(tmpdir(), 'web-')), 'web');
+  const run = spawnSync('cmake', [`-DLOOK=${look}`, `-DOUT=${out}`, '-P', join(PW, 'stage-web.cmake')], { encoding: 'utf8' });
+  assert.notEqual(run.status, 0);
+  assert.match(run.stderr, /make_studio\.py --setup clean-product/);
+});

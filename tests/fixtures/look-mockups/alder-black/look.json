@@ -1,7 +1,17 @@
 {
-  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py.",
+  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. Lit by clean-product (Plan 2c), neutral: the owner turned down warm-studio's bronze cast (2026-12-05); the panel's targets are its measured views under that light (lookViews, 2026-12-05).",
   "model": "out/model.glb",
   "controls": "out/controls.json",
-  "materials": [],
-  "targets": {}
+  "light": "clean-product",
+  "materials": [
+    "mat_panel"
+  ],
+  "targets": {
+    "mat_panel": {
+      "top": 0.024,
+      "angled": 0.016,
+      "side": 0.05,
+      "back": 0.046
+    }
+  }
 }

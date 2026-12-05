@@ -60,3 +60,15 @@ test('the logo is an iOS-style app icon: 1024 square, the rounded-square corner,
   assert.match(svg, /<linearGradient/);
   assert.match(svg, /role="img" aria-label="VST Developer logo/);
 });
+
+test('the README shows three of the look\'s renders, each a cut-out picture that ships', () => {
+  const readme = read('README.md');
+  const renders = [...readme.matchAll(/<img src="(assets\/renders\/[^"]+\.png)" alt="([^"]+)"/g)];
+  assert.equal(renders.length, 3);
+  for (const [, src, alt] of renders) {
+    const png = readFileSync(new URL(`../${src}`, import.meta.url));
+    assert.ok(png.length > 20000, `${src} is a real picture`);
+    assert.equal(png[25], 6, `${src} is RGBA, so the page shows through around the instrument`);
+    assert.ok(alt.length > 20, `${src} has a description`);
+  }
+});

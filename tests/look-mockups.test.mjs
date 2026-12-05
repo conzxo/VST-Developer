@@ -333,3 +333,26 @@ for m in (silver, black):
 `);
   assert.equal(r.status, 0, r.stderr);
 });
+
+// Plan 2c, Task 5: Alder in the lighting setups made for its finishes, held to what the owner asked of the silver:
+// never blown white from the top, never dull from the front, a falloff between views.
+test('silver alder is lit by clean-product, and its targets keep it off the glare', () => {
+  const look = JSON.parse(read('alder-silver', 'look.json'));
+  assert.equal(look.light, 'clean-product');
+  const t = look.targets.mat_panel;
+  assert.ok(t.top <= 0.85, `top ${t.top}`);
+  assert.ok(t.angled >= 0.5, `angled ${t.angled}`);
+  // The side view's panel pixels are mostly the front face, which faces up there: the falloff is read in one view.
+  assert.ok(look.spread.mat_panel.top >= 0.04, `a falloff across the top view: ${look.spread.mat_panel.top}`);
+});
+
+// The owner turned down warm-studio's bronze cast on black Alder (2026-12-05) and liked it under clean-product.
+test('black alder is lit by clean-product, neutral, with its panel measured in every view', () => {
+  const look = JSON.parse(read('alder-black', 'look.json'));
+  assert.equal(look.light, 'clean-product');
+  assert.deepEqual(look.materials, ['mat_panel']);
+  for (const v of ['top', 'angled', 'side', 'back']) {
+    const x = look.targets.mat_panel[v];
+    assert.ok(x > 0 && x < 0.1, `${v} ${x}: black reads black, never gray`);
+  }
+});

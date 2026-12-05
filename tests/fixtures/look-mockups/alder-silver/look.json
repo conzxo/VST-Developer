@@ -1,16 +1,22 @@
 {
-  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. The panel's targets are its own measured views (lookViews), matched from the angle to the owner's photo of the hardware that inspired it (panel median 0.66, 0.57 to 0.77): bare light metal, no clear coat, a dark slot over the keys.",
+  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. Lit by clean-product (Plan 2c): strips left and right, soft lights above and behind, so the light panel mirrors a gradient, never a lamp. The panel's targets are its measured views under that light (lookViews, 2026-12-05); spread is the top view's p90 minus p10, its falloff.",
   "model": "out/model.glb",
   "controls": "out/controls.json",
+  "light": "clean-product",
   "materials": [
     "mat_panel"
   ],
   "targets": {
     "mat_panel": {
-      "top": 0.919,
-      "angled": 0.657,
-      "side": 0.605,
-      "back": 0.837
+      "top": 0.743,
+      "angled": 0.574,
+      "side": 0.782,
+      "back": 0.786
+    }
+  },
+  "spread": {
+    "mat_panel": {
+      "top": 0.055
     }
   }
 }

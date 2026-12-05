@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +38,7 @@ ${body}`);
 
 test('the five setups are there', () => {
   assert.deepEqual(setupFiles().map((f) => f.replace(/\.json$/, '')).sort(),
-    ['clean-product', 'dark-stage', 'glossy-plastic', 'pedal-top', 'warm-studio']);
+    ['clean-product', 'dark-stage', 'glossy-plastic', 'pedal-top', 'soft-studio']);
 });
 
 test('every setup file is valid and names itself', () => {
@@ -191,15 +191,56 @@ test('every generated setup passes the mirror-line check, lit and with a falloff
   }
 });
 
+// The owner, 2026-12-05: "I don't want lighting to be different colors... just different brightness levels".
+test('every setup is neutral: each light one brightness, the backdrop gray', () => {
+  const gray = (c) => typeof c === 'number' || (c[0] === c[1] && c[1] === c[2]);
+  for (const s of generated()) {
+    assert.ok(gray(s.backdrop), `${s.name}: backdrop ${s.backdrop}`);
+    for (const l of s.lights) if (l.radiance !== undefined) assert.ok(gray(l.radiance), `${s.name}: a ${l.kind} of ${l.radiance}`);
+  }
+});
+
 test('each setup keeps its character', () => {
   const by = Object.fromEntries(generated().map((s) => [s.name, s]));
   const strips = by['clean-product'].lights.filter((l) => l.kind === 'strip');
   assert.ok(strips.some((l) => src(l)[0] > 0.5) && strips.some((l) => src(l)[0] < -0.5), 'clean-product: strips left and right');
   const big = by['glossy-plastic'].lights.filter((l) => l.kind === 'scrim').sort((a, b) => b.size_deg - a.size_deg)[0];
   assert.ok(big && src(big)[2] < 0 && src(big)[1] > 0.3, 'glossy-plastic: its large soft light is behind and above');
-  const warm = by['warm-studio'].lights.filter((l) => Array.isArray(l.radiance));
-  assert.ok(warm.length > 0 && warm.every((l) => l.radiance[0] > l.radiance[2]), 'warm-studio: warm lights');
+  const soft = by['soft-studio'];
+  assert.ok(soft.lights.every((l) => l.kind !== 'strip'), 'soft-studio: soft lights only, no strips');
+  assert.ok(soft.fill > by['dark-stage'].fill && soft.fill < by['clean-product'].fill, 'soft-studio: a darker room');
   const rims = by['dark-stage'].lights.filter((l) => l.kind === 'strip');
   assert.ok(rims.length === 2 && rims.every((l) => src(l)[2] < 0), 'dark-stage: two rim strips behind');
   assert.ok(by['dark-stage'].fill < 0.15, 'dark-stage: low light');
+});
+
+test('fitting a setup to a photo writes its key into the setup file, and nothing else', { skip: NEEDS_NUMPY }, () => {
+  const out = tmp();
+  const folder = join(out, 'setups');
+  mkdirSync(folder);
+  copyFileSync(join(setupsDir, 'soft-studio.json'), join(folder, 'soft-studio.json'));
+  const before = JSON.parse(readFileSync(join(folder, 'soft-studio.json'), 'utf8'));
+  const constantsBefore = readFileSync(header, 'utf8');
+  writeFileSync(join(out, 'light.json'), JSON.stringify({ face: 0.2 }));
+  const mk = pyCode(`
+import sys, numpy as np; sys.path.insert(0, ${JSON.stringify(studio)})
+from hdr import write_hdr
+write_hdr(${JSON.stringify(join(out, 'sky.hdr'))}, np.ones((32, 64, 3), np.float32))`);
+  assert.equal(mk.status, 0, mk.stderr);
+  const r = py([join(studio, 'fit_studio.py'), join(out, 'sky.hdr'), '0', '0.6', join(out, 'turned.hdr'),
+    '--light', join(out, 'light.json'), '--albedo', '0.5', '--constants', header,
+    '--setup', 'soft-studio', '--setups', folder]);
+  assert.equal(r.status, 0, r.stderr);
+  const after = JSON.parse(readFileSync(join(folder, 'soft-studio.json'), 'utf8'));
+  const key = (s) => s.lights.find((l) => l.kind === 'key');
+  assert.notEqual(key(after).intensity, key(before).intensity, 'the key was fitted');
+  assert.match(r.stdout, /soft-studio/);
+  const strip = (s) => ({ ...s, lights: s.lights.map((l) => (l.kind === 'key' ? { ...l, intensity: 0 } : l)) });
+  assert.deepEqual(strip(after), strip(before), 'nothing else in the file changed');
+  assert.equal(readFileSync(header, 'utf8'), constantsBefore, 'ViewConstants.h untouched');
+});
+
+test('setups/index.json lists every setup, so the viewer can say which there are', () => {
+  const index = JSON.parse(readFileSync(join(setupsDir, 'index.json'), 'utf8'));
+  assert.deepEqual(index, setupFiles().map((f) => f.replace(/\.json$/, '')).sort());
 });
