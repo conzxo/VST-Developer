@@ -1,0 +1,8 @@
+{
+  "cases": [
+    { "id": "warm-console", "expect": "help", "mustContain": ["reference", "style profile"], "prompt": "Make my compressor plugin look like a warm vintage console. I don't have a picture." },
+    { "id": "match-photo", "expect": "help", "mustContain": ["every view", "photo to beat"], "prompt": "I want my reverb plugin to look exactly like my hardware spring reverb unit. I'll give you a photo of it." },
+    { "id": "flat-editor", "expect": "help", "mustContain": ["2D"], "prompt": "Design the UI for my spectral editor plugin: a flat 2D layout with a big spectrogram, no hardware look." },
+    { "id": "neon-knob", "expect": "help", "mustContain": ["AI"], "prompt": "Give my synth plugin a big knob ringed with glowing neon icons, like the plugin UIs I see everywhere." }
+  ]
+}
