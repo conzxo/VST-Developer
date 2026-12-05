@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 conz
 #include "KitPedal.h"
+#include "Tuning.h"
 #include "IPlug_include_in_plug_src.h"
 #include "ViewConstants.h"
-#include <cmath>
 #include <cstdio>
 
 namespace {
-constexpr double kDriveMaxDb[2] = {12., 30.};   // the Range switch: Drive's top gain, low and high
 constexpr int kJsonTag = -1;                    // the page's JSON messages (bridge.js JSON_TAG)
 }
 
@@ -20,8 +19,8 @@ void KitPedalPaintBackdrop(void* view, const float srgb[3]);   // KitPedalMac.mm
 KitPedal::KitPedal(const InstanceInfo& info)
 : Plugin(info, MakeConfig(kNumParams, 0))
 {
-  GetParam(kLevel)->InitGain("Level", 0., -24., 12.);
-  GetParam(kDrive)->InitPercentage("Drive", 40.);
+  GetParam(kLevel)->InitGain("Level", 0., kit::tuning::kLevelMinDb, kit::tuning::kLevelMaxDb);
+  GetParam(kDrive)->InitPercentage("Drive", kit::tuning::kDriveDefaultPct);
   GetParam(kRange)->InitEnum("Range", 0, {"Low", "High"});
   GetParam(kBypass)->InitBool("Bypass", false);
 
@@ -40,18 +39,34 @@ KitPedal::KitPedal(const InstanceInfo& info)
 }
 
 #if IPLUG_DSP
+void KitPedal::OnReset()
+{
+  // Every output channel the plugin has: in an Audio Unit, OnReset runs before the host connects them.
+  mEngine.prepare(GetSampleRate(), GetBlockSize(), MaxNChannels(ERoute::kOutput));
+  mHaveSent = false;
+}
+
 void KitPedal::ProcessBlock(sample** inputs, sample** outputs, int nFrames)
 {
-  const int chans = std::min(NInChansConnected(), NOutChansConnected());
-  const bool bypass = GetParam(kBypass)->Bool();
-  const double drive = DBToAmp(GetParam(kDrive)->Value() / 100. * kDriveMaxDb[GetParam(kRange)->Int()]);
-  const double level = GetParam(kLevel)->DBToAmp();
-  for (int c = 0; c < NOutChansConnected(); c++)
-    for (int s = 0; s < nFrames; s++)
-    {
-      const sample x = c < chans ? inputs[c][s] : 0.;
-      outputs[c][s] = bypass ? x : static_cast<sample>(std::tanh(x * drive) / std::tanh(drive) * level);
-    }
+  // Parameters reach the engine as events at the block's start, only when they changed. Nothing here allocates.
+  kit::Event events[kNumParams];
+  int n = 0;
+  for (int i = 0; i < kNumParams; i++)
+  {
+    const double v = GetParam(i)->Value();
+    if (mHaveSent && v == mSent[i])
+      continue;
+    mSent[i] = v;
+    events[n].id = i;
+    events[n].value = v;
+    n++;
+  }
+  mHaveSent = true;
+  kit::HostTime host;
+  host.playing = GetTransportIsRunning();
+  host.tempo = GetTempo();
+  host.ppq = GetPPQPos();
+  mEngine.process(inputs, outputs, nFrames, host, events, n);
 }
 #endif
 

@@ -2,7 +2,7 @@
 // it came from, and a cleaned copy shipped only on the user's word.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, existsSync, chmodSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -274,4 +274,74 @@ test('promote refuses an em dash, and a title that would break the index', () =>
   for (const title of ['Silver | poly', 'Silver [poly]', 'Silver\n## Light']) {
     refuses(clean, shippedUi(), /title/, { title });
   }
+});
+
+// The review's minor findings, fixed on the owner's word ("do the 7 minor fixes").
+test('a name written with a decomposed accent is still the name', () => {
+  const nfc = clean.replace('Names: Acme, Widget 9', 'Names: Caf\u00e9');
+  refuses(nfc.replace('neat rows', 'Cafe\u0301 rows'), shippedUi(), /Caf/);
+});
+
+test('the README row goes at the end of the references table, and a later section is not counted', () => {
+  const ui = shippedUi();
+  writeFileSync(join(ui, 'README.md'), '# The UI styles\n\n| Style |\n|---|\n| [Cream desktop](cream-desktop.md) |\n\n'
+    + '## Styles from references\n\n| Style | What it is |\n|---|---|\n\n## Later\n\nSee [the method](photoreal-plate-method.md) and [other](other.md).\n');
+  writeFileSync(join(ui, 'other.md'), '# Other\n\nA photoreal doc.\n');
+  promote(clean, ui);
+  const readme = readFileSync(join(ui, 'README.md'), 'utf8');
+  assert.ok(readme.indexOf('[Silver analog poly](silver-poly.md)') < readme.indexOf('## Later'), readme);
+  assert.deepEqual(uiDocs(ui), { photoreal: ['cream-desktop.md', 'other.md'], references: ['silver-poly.md'] });
+});
+
+test('a README that cannot be written leaves no copy behind', { skip: process.getuid?.() === 0 }, () => {
+  const ui = shippedUi();
+  chmodSync(join(ui, 'README.md'), 0o444);
+  try {
+    assert.throws(() => promote(clean, ui));
+    assert.equal(existsSync(join(ui, 'silver-poly.md')), false);
+  } finally {
+    chmodSync(join(ui, 'README.md'), 0o644);
+  }
+});
+
+test('a style saved with Windows line endings reads the same', () => {
+  const crlf = good.replace(/\n/g, '\r\n');
+  assert.deepEqual(checkStyle(crlf), []);
+  assert.deepEqual(parseHeader(crlf), parseHeader(good));
+  assert.ok(!cleanStyle(crlf, { title: 'T' }).includes('\r'));
+});
+
+test('cli new dates a style by the local day, not UTC', () => {
+  for (const tz of ['Etc/GMT-14', 'Etc/GMT+12']) {
+    const home = tmp('home-');
+    const r = spawnSync(process.execPath, [cli, 'new', 'x', '--title', 'X', '--yes'],
+      { encoding: 'utf8', env: { ...process.env, HOME: home, TZ: tz } });
+    assert.equal(r.status, 0, r.stdout);
+    const made = readFileSync(join(home, '.claude', 'vst-development', 'styles', 'x.md'), 'utf8').match(/^Made: (.*)$/m)[1];
+    assert.equal(made, new Date().toLocaleDateString('en-CA', { timeZone: tz }), tz);
+  }
+});
+
+test('cli check and promote refuse a slug that is not one', () => {
+  const dir = tmp('styles-');
+  for (const args of [['check', '../x'], ['promote', '../x', '--as', 'y', '--title', 'Y']]) {
+    const r = run(tmp('home-'), [...args, '--dir', dir]);
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stdout, /slug/);
+  }
+});
+
+test('an installed copy will not promote into its own plugin cache', () => {
+  const root = join(tmp('home-'), '.claude', 'plugins', 'cache', 'vst-developer', '1.0.0');
+  for (const f of ['bin/styles.mjs', 'lib/styles.mjs', 'lib/names.mjs']) {
+    mkdirSync(join(root, f, '..'), { recursive: true });
+    copyFileSync(fileURLToPath(new URL(`../${f}`, import.meta.url)), join(root, f));
+  }
+  const dir = tmp('styles-');
+  writeFileSync(join(dir, 'acme-widget.md'), clean);
+  const r = spawnSync(process.execPath, [join(root, 'bin/styles.mjs'), 'promote', 'acme-widget', '--as', 'silver-poly',
+    '--title', 'Silver analog poly', '--dir', dir], { encoding: 'utf8' });
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stdout, /--ui/);
+  assert.equal(existsSync(join(root, 'skills')), false);
 });

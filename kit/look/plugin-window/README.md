@@ -4,8 +4,10 @@ KitPedal is the look kit's demo pedal in a real plugin window: the viewer page r
 (WKWebView on the Mac, WebView2 on Windows), loaded from the bundle through the `kit-look` scheme. Nothing loads from
 the network or from loose files on disk.
 
-**The sound is a demo, not an effect to ship:** a gain into a soft clip. Level sets the output, Drive the gain into the
-clip, Range picks Drive's top (12 or 30 dB) and Bypass passes the input through. The LED follows Bypass.
+**The sound is a demo, not an effect to ship:** a gain into a soft clip, from the engine kit's demo engine
+(`kit/engine`), which the plugin reaches only through `KitEngine.h`. Level sets the output, Drive the gain into the
+clip, Range picks Drive's top (12 or 30 dB) and Bypass crossfades to the input. The LED follows Bypass. The build copies
+the engine's sources in from `../../engine/src` (set `ENGINE_SRC` to use another).
 
 ## What the window does
 
@@ -48,7 +50,7 @@ shows the page's own backdrop color as its first paint (the Mac also paints the 
 
 | File | What it is |
 |---|---|
-| `KitPedal.h`, `KitPedal.cpp` | the plugin: parameters, the demo sound, the page's messages |
+| `KitPedal.h`, `KitPedal.cpp` | the plugin: parameters passed to the engine as events, the page's messages |
 | `KitPedalMac.mm` | the Mac window's backdrop color before the page draws |
 | `config.h` | iPlug2's settings: names, IDs, window size |
 | `web/index.html` | the plugin page: the viewer in its plugin mode |

@@ -43,13 +43,20 @@ a product photo, every task planned test-first, and a progress report that says 
 </p>
 <p align="center"><sub>Three test instruments the <code>look</code> skill built in 3D and lit in its studio, captured from the live preview.</sub></p>
 
-**Status: early.** The front door and the look are here. The sound, accuracy, clone, ship and store skills come in
-later releases.
+**Status: early.** The front door, the look, the sound engine and the accuracy checks are here. The clone, ship and
+store skills come in later releases.
 
 ## What's new
 
 The changes that alter how you work the most, newest first.
 
+- **An engine that can't glitch, and a match proved in numbers.** The new `sound` skill starts every plugin's engine
+  from the engine kit: plain C++ whose test rig fails on any memory allocation in the audio thread, with a ten-minute
+  seeded soak, a CPU budget, click tests on every switch, and one tuning file where every by-ear value says where it
+  came from. The new `accuracy` skill proves the plugin matches the original with an A/B harness (level, spectrum,
+  envelope, pitch and clicks, compared in numbers), then fits filters and knob curves, scans every preset for clicks,
+  null-tests every cleanup and runs `auval` and the VST3 validator. Its reports keep what was checked apart from what
+  was heard.
 - **Styles from your references.** Give the `look` skill photos of a product, or let it look some up after asking you,
   and it writes one style file: layout as patterns, faceplate, panels, knobs and knob heads, switches, buttons,
   sliders, keybed, screens and menus, LEDs, depth, textures, materials and sizes, each fact marked as from the maker,
@@ -104,10 +111,20 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
   reference (or hunts for references when you only describe the look), builds in 3D, and checks alignment,
   AI-looking patterns, light and metal before showing you anything. It also turns references into private styles
   you can reuse in every plugin.
+- **`sound`**, the plugin's engine: started from the engine kit, built test-first, and kept safe for the audio thread
+  (no allocation, lock or file access while it plays), with no clicks on any switch and every by-ear value in one
+  tuning file.
+- **`accuracy`**, proof the plugin matches what it models: an A/B against the original, fitted filters and knob
+  curves, a click scan of every preset, null tests for cleanups, a feature census, and the validators on every build.
+  Listening in a DAW comes last, and is reported apart from the checks.
 - **`fix`**, a bug-fixing method for plugin projects: search the project's fix log first, reproduce on the path that
   ships, measure before guessing, test your own fix before Claude's theory, and log what was tried.
 - **The look kit** (`kit/look/`): the studio light and its five setups, sixteen named finishes, a live 3D preview that works offline, a plugin window that shows
   it (iPlug2), the checks, a demo pedal and a playable keyboard instrument.
+- **The engine kit** (`kit/engine/`): the engine skeleton, the test rig that fails on any allocation, the soak and CPU
+  tests, and the tuning check. The demo pedal plays through it.
+- **The accuracy kit** (`kit/accuracy/`): the A/B harness, fitting, the fault scan, the null test, the census and the
+  validators.
 
 ## How VST Developer works
 
@@ -118,6 +135,8 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
   gear.
 - **Measured, not "looks good".** The checks compare brightness, color, alignment and silhouettes against your
   reference in numbers, and catch the patterns that make a UI look made by AI.
+- **Sound proved, not guessed.** The engine's tests run before anyone listens, and the A/B against the original
+  says in decibels and cents how close it is, and where it's off.
 - **Your taste, remembered.** A style profile keeps the looks you've said yes and no to, so the next plugin starts
   from them. It's one file, made only after you say yes.
 - **Your references, reused.** Styles made from references live in a private library beside the profile. The skill
@@ -139,6 +158,15 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
 | `node bin/styles.mjs check <slug>` | Names anything missing: a section, the names to strip, where a fact came from, positions in the layout. |
 | `node bin/styles.mjs list` | Your private styles, then the shipped ones. |
 | `node bin/styles.mjs promote <slug> --as <plain-slug> --title "<plain title>"` | Ships a cleaned copy; writes nothing if a name survives. |
+| `node bin/add-kit.mjs <project> engine\|accuracy` | Puts the engine kit or the accuracy kit in a project. Never overwrites a file. |
+| `python3 -I kit/accuracy/ab.py <cases> [--render "<command>"]` | A/B against the original: level, spectrum, envelope, pitch and clicks, per case. |
+| `python3 -I kit/accuracy/fit.py response <noise.wav> <through.wav>` | Measures a filter from noise and fits biquads (`fit.py curve` fits a knob law). |
+| `python3 -I kit/accuracy/scan.py <renders> --notes <notes.json>` | Scans every preset's render for clicks and spikes, worst first. |
+| `python3 -I kit/accuracy/null.py <a.wav> <b.wav>` | Says whether a cleanup left every sample the same. |
+| `python3 -I kit/accuracy/census.py <presets.json> --have <have.txt>` | Counts the presets each missing feature would unlock. |
+| `node kit/accuracy/validate.mjs --config <config.h>` | Runs `auval`, and the VST3 validator when given one. Installs nothing. |
+
+The accuracy tools run the same from a project's own copy after `add-kit` (`accuracy/ab.py` and so on).
 
 ## Tests
 
@@ -146,15 +174,18 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
 npm test
 ```
 
-Some tests need Python 3 with numpy and Pillow, and some need Blender or CMake; they skip, saying why, when those
+Some tests need Python 3 with numpy, scipy and Pillow, and some need Blender or CMake; they skip, saying why, when those
 aren't there.
 
 ## FAQ
 
-**Does it make the plugin, or just the UI?** The whole plugin, in time. This release covers the start of a project
-and the look; sound, accuracy, installers and the store follow.
+**Does it make the plugin, or just the UI?** The whole plugin, in time. This release covers the start of a project,
+the look, the sound engine and the accuracy checks; cloning, installers and the store follow.
 
 **Will it install or download anything without asking?** No. Every download is named and sized first, and you say yes.
+
+**What does the sound need?** CMake and a C++17 compiler for the engine's tests. The accuracy tools need Python 3
+with numpy and scipy, and a recording of the original to compare against, which never goes in the repo.
 
 **What does the look need?** A browser for the preview. Blender for the still renders; Python with numpy and Pillow
 for the light and the checks.

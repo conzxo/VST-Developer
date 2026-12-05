@@ -129,3 +129,32 @@ test('staging stops when the setup\'s maps aren\'t made, and says the command', 
   assert.notEqual(run.status, 0);
   assert.match(run.stderr, /make_studio\.py --setup clean-product/);
 });
+
+test('the demo pedal plays through the engine kit', () => {
+  const cpp = read('KitPedal.cpp');
+  assert.match(read('KitPedal.h'), /#include "KitEngine\.h"/);
+  assert.match(cpp, /mEngine\.process\(/);
+  assert.match(cpp, /mEngine\.prepare\(/);
+  assert.doesNotMatch(cpp, /tanh/, 'the sound lives in the engine now');
+  assert.match(read('KitPedal.h'), /kit::Engine mEngine;/);
+  const cmake = read('CMakeLists.txt');
+  assert.match(cmake, /KitEngine\.cpp/);
+  assert.match(cmake, /engine\/src/);
+});
+
+test('the engine\'s control ids match the pedal\'s parameters', () => {
+  const engine = readFileSync(join(LOOK, '..', 'engine', 'src', 'KitEngine.h'), 'utf8');
+  const controls = engine.match(/enum Control[^{]*\{([^}]*)\}/)[1].split(',').map((s) => s.trim().split(/\s/)[0]);
+  const params = read('KitPedal.h').match(/enum EParams\s*\{([^}]*)\}/)[1].split(',').map((s) => s.trim().split(/\s/)[0]);
+  assert.deepEqual(controls.slice(0, controls.indexOf('kNumControls')), params.slice(0, params.indexOf('kNumParams')));
+});
+
+test('the pedal takes its defaults and ranges from the tuning file, and gives the engine every output channel', () => {
+  const cpp = read('KitPedal.cpp');
+  assert.match(cpp, /#include "Tuning\.h"/);
+  assert.match(cpp, /InitPercentage\("Drive", kit::tuning::kDriveDefaultPct\)/);
+  assert.match(cpp, /kit::tuning::kLevelMinDb, kit::tuning::kLevelMaxDb/);
+  // In an Audio Unit, OnReset runs before the host connects the channels, so a connected count can still be mono.
+  assert.match(cpp, /MaxNChannels\(ERoute::kOutput\)/);
+  assert.doesNotMatch(cpp, /NOutChansConnected/);
+});

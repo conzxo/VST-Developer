@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LIBRARY_DIR, newStyle, listStyles, checkStyle, promoteStyle } from '../lib/styles.mjs';
+import { LIBRARY_DIR, SLUG, newStyle, listStyles, checkStyle, promoteStyle } from '../lib/styles.mjs';
 import { loadPatterns } from '../lib/names.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
@@ -27,9 +27,12 @@ for (let i = 0; i < rest.length; i += 1) {
 }
 const dir = opts.dir ? resolve(opts.dir) : LIBRARY_DIR;
 const ui = opts.ui ? resolve(opts.ui) : join(repo, 'skills', 'look', 'reference', 'ui');
-const today = new Date().toISOString().slice(0, 10);
+const now = new Date();
+const pad = (n) => String(n).padStart(2, '0');
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`; // the user's own day
 const fail = (msg) => { console.log(msg); process.exit(1); };
 const styleText = (slug) => {
+  if (!SLUG.test(slug)) fail(`"${slug}" isn't a slug: use lowercase words joined by single hyphens.`);
   const path = join(dir, `${slug}.md`);
   if (!existsSync(path)) fail(`No style ${slug} in ${dir}.`);
   return readFileSync(path, 'utf8');
@@ -47,6 +50,10 @@ try {
     if (problems.length) fail(problems.join('\n'));
     console.log(`${args[0]} passes.`);
   } else if (cmd === 'promote' && args.length === 1 && opts.as && opts.title) {
+    // An installed copy lives in the plugin cache, which an update replaces: a style promoted there would vanish.
+    if (!opts.ui && /[\\/]\.claude[\\/]plugins[\\/]cache[\\/]/.test(repo)) {
+      fail('This is an installed copy of the plugin: promote into the plugin\'s own source folder with --ui <its skills/look/reference/ui>.');
+    }
     const names = opts.names ? resolve(opts.names) : join(repo, 'banned-names.json');
     const patterns = existsSync(names) ? loadPatterns(names) : [];
     if (opts.names && !existsSync(names)) fail(`No list of banned names at ${names}.`);

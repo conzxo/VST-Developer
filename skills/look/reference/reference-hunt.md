@@ -61,7 +61,8 @@ is `round-<N+1>`.
 - **One round isn't a hunt.** Rounds go on until the user is satisfied or says stop. Never decide for them that it's
   close enough.
 - **The same directions again.** A round after "none of these" needs new searches, not the next page of the old ones.
-- **A picture saved "just to look at".** Show it from its source; saving needs the user's OK.
+- **A picture saved "just to look at".** Show it from its source; saving needs the user's OK. With a yes it goes in
+  the project's git-ignored references folder and never ships ([image-sources.md](image-sources.md)).
 - **The trade's words only.** The user's own words find what they mean; the trade's words find what it's called. Use
   both.
 

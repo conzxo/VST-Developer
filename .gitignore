@@ -1,0 +1,16 @@
+# Private: the project's handbook, rules and history. Anchored so templates/project/CLAUDE.md and its docs/ publish.
+/CLAUDE.md
+/VST-Development.md
+/docs/
+# Local only.
+/.superpowers/
+/tools/e2e/out/
+.DS_Store
+/banned-names.json
+__pycache__/
+*.pyc
+.claude/
+kit/look/shots/
+kit/look/plugin-window/build/
+kit/look/studio/out/
+/.impeccable/
