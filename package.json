@@ -1,9 +1,9 @@
 {
-  "name": "@conzxo/vst-development",
+  "name": "@conzxo/vst-developer",
   "version": "0.1.0",
-  "description": "The VST Development suite for Claude Code: build audio plugins that look, sound and work like the best commercial ones.",
+  "description": "VST Developer for Claude Code: build audio plugins that look, sound and work like the best commercial ones.",
   "license": "MIT",
-  "repository": "github:conzxo/VST-Development",
+  "repository": "github:conzxo/VST-Developer",
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": { "test": "node tests/run.mjs" }
