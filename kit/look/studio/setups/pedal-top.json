@@ -1,0 +1,10 @@
+{
+  "name": "pedal-top",
+  "says": "Today's studio: one soft key up and to the left, a dim fill, a real room. Fitted to top-down pedal photos.",
+  "suits": [
+    "matte paint",
+    "cast metal",
+    "pedals"
+  ],
+  "builtin": true
+}

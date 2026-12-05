@@ -1,0 +1,42 @@
+{
+  "name": "glossy-plastic",
+  "says": "One large soft light behind and above, dark sides and black flags, so gloss shows one clean highlight and rubber stays matte.",
+  "suits": [
+    "glossy plastic",
+    "soft rubber",
+    "piano gloss"
+  ],
+  "backdrop": [
+    0.86,
+    0.86,
+    0.87
+  ],
+  "fill": 0.22,
+  "room": "generated",
+  "room_scale": 0.35,
+  "lights": [
+    {
+      "kind": "scrim",
+      "dir": [
+        0.0,
+        -0.5524,
+        -0.8336
+      ],
+      "size_deg": 70,
+      "falloff": 0.5,
+      "radiance": 1.6
+    },
+    {
+      "kind": "key",
+      "dir": [
+        0.3512,
+        -0.8029,
+        -0.4817
+      ],
+      "size_deg": 28,
+      "intensity": 0.5,
+      "distance_m": 0.5,
+      "shadow": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dark-stage",
+  "says": "Low light and two rim strips behind. For black gear, lit screens and LEDs.",
+  "suits": [
+    "black gear",
+    "lit screens",
+    "LEDs"
+  ],
+  "backdrop": [
+    0.2,
+    0.2,
+    0.21
+  ],
+  "fill": 0.08,
+  "room": "generated",
+  "room_scale": 0.15,
+  "lights": [
+    {
+      "kind": "strip",
+      "dir": [
+        -0.7011,
+        -0.3505,
+        0.621
+      ],
+      "along": [
+        0,
+        1,
+        0
+      ],
+      "length_deg": 50,
+      "width_deg": 8,
+      "radiance": 2.2
+    },
+    {
+      "kind": "strip",
+      "dir": [
+        0.7011,
+        -0.3505,
+        0.621
+      ],
+      "along": [
+        0,
+        1,
+        0
+      ],
+      "length_deg": 50,
+      "width_deg": 8,
+      "radiance": 2.2
+    },
+    {
+      "kind": "key",
+      "dir": [
+        0.3995,
+        -0.799,
+        -0.4494
+      ],
+      "size_deg": 24,
+      "intensity": 0.3,
+      "distance_m": 0.5,
+      "shadow": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "controls": [
+    {
+      "id": "knob_1",
+      "node": "knob_1",
+      "kind": "knob",
+      "param": 0
+    },
+    {
+      "id": "knob_2",
+      "node": "knob_2",
+      "kind": "knob",
+      "param": 1
+    },
+    {
+      "id": "toggle_1",
+      "node": "toggle_1",
+      "kind": "toggle",
+      "positions": 2,
+      "param": 2
+    },
+    {
+      "id": "footswitch_1",
+      "node": "footswitch_1",
+      "kind": "footswitch",
+      "param": 3
+    },
+    {
+      "id": "led_1",
+      "node": "led_1",
+      "kind": "led",
+      "follows": "footswitch_1"
+    }
+  ]
+}

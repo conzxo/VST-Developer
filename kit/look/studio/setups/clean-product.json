@@ -1,0 +1,75 @@
+{
+  "name": "clean-product",
+  "says": "Two tall strips left and right, a soft scrim above with a falloff, a white sweep. For chrome, glossy metal and brushed aluminum.",
+  "suits": [
+    "polished chrome",
+    "glossy metal",
+    "brushed aluminum",
+    "glossy plastic"
+  ],
+  "backdrop": [
+    0.93,
+    0.93,
+    0.94
+  ],
+  "fill": 0.3,
+  "room": "generated",
+  "room_scale": 0.6,
+  "lights": [
+    {
+      "kind": "strip",
+      "dir": [
+        -0.755,
+        -0.6241,
+        -0.2013
+      ],
+      "along": [
+        0,
+        0,
+        1
+      ],
+      "length_deg": 70,
+      "width_deg": 14,
+      "radiance": 2.4
+    },
+    {
+      "kind": "strip",
+      "dir": [
+        0.755,
+        -0.6241,
+        -0.2013
+      ],
+      "along": [
+        0,
+        0,
+        1
+      ],
+      "length_deg": 70,
+      "width_deg": 14,
+      "radiance": 2.0
+    },
+    {
+      "kind": "scrim",
+      "dir": [
+        0.0,
+        -0.8984,
+        -0.4392
+      ],
+      "size_deg": 90,
+      "falloff": 0.6,
+      "radiance": 0.6
+    },
+    {
+      "kind": "key",
+      "dir": [
+        0.5535,
+        -0.7547,
+        -0.3522
+      ],
+      "size_deg": 24,
+      "intensity": 0.5,
+      "distance_m": 0.5,
+      "shadow": true
+    }
+  ]
+}
