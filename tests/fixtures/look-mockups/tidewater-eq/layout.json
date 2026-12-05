@@ -1,0 +1,220 @@
+{
+ "elements": [
+  {
+   "id": "d_curve",
+   "kind": "display",
+   "x": 24,
+   "y": 58,
+   "w": 672,
+   "h": 200
+  },
+  {
+   "id": "k_low",
+   "kind": "knob",
+   "x": 56,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_low"
+  },
+  {
+   "id": "n_low",
+   "kind": "label",
+   "x": 67.98,
+   "y": 344,
+   "w": 24.04,
+   "h": 16
+  },
+  {
+   "id": "v_low",
+   "kind": "value",
+   "x": 42,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_lowmid",
+   "kind": "knob",
+   "x": 168,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_lowmid"
+  },
+  {
+   "id": "n_lowmid",
+   "kind": "label",
+   "x": 166.84,
+   "y": 344,
+   "w": 50.3,
+   "h": 16
+  },
+  {
+   "id": "v_lowmid",
+   "kind": "value",
+   "x": 154,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_mid",
+   "kind": "knob",
+   "x": 280,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_mid"
+  },
+  {
+   "id": "n_mid",
+   "kind": "label",
+   "x": 292.16,
+   "y": 344,
+   "w": 23.69,
+   "h": 16
+  },
+  {
+   "id": "v_mid",
+   "kind": "value",
+   "x": 266,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_highmid",
+   "kind": "knob",
+   "x": 392,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_highmid"
+  },
+  {
+   "id": "n_highmid",
+   "kind": "label",
+   "x": 388.68,
+   "y": 344,
+   "w": 54.64,
+   "h": 16
+  },
+  {
+   "id": "v_highmid",
+   "kind": "value",
+   "x": 378,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_high",
+   "kind": "knob",
+   "x": 504,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_high"
+  },
+  {
+   "id": "n_high",
+   "kind": "label",
+   "x": 513.8,
+   "y": 344,
+   "w": 28.38,
+   "h": 16
+  },
+  {
+   "id": "v_high",
+   "kind": "value",
+   "x": 490,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_out",
+   "kind": "knob",
+   "x": 616,
+   "y": 286,
+   "w": 48,
+   "h": 48,
+   "label": "n_out"
+  },
+  {
+   "id": "n_out",
+   "kind": "label",
+   "x": 618.67,
+   "y": 344,
+   "w": 42.66,
+   "h": 16
+  },
+  {
+   "id": "v_out",
+   "kind": "value",
+   "x": 602,
+   "y": 362,
+   "w": 76,
+   "h": 15
+  }
+ ],
+ "rows": [
+  [
+   "k_low",
+   "k_lowmid",
+   "k_mid",
+   "k_highmid",
+   "k_high",
+   "k_out"
+  ],
+  [
+   "n_low",
+   "n_lowmid",
+   "n_mid",
+   "n_highmid",
+   "n_high",
+   "n_out"
+  ],
+  [
+   "v_low",
+   "v_lowmid",
+   "v_mid",
+   "v_highmid",
+   "v_high",
+   "v_out"
+  ]
+ ],
+ "columns": [
+  [
+   "k_low",
+   "n_low",
+   "v_low"
+  ],
+  [
+   "k_lowmid",
+   "n_lowmid",
+   "v_lowmid"
+  ],
+  [
+   "k_mid",
+   "n_mid",
+   "v_mid"
+  ],
+  [
+   "k_highmid",
+   "n_highmid",
+   "v_highmid"
+  ],
+  [
+   "k_high",
+   "n_high",
+   "v_high"
+  ],
+  [
+   "k_out",
+   "n_out",
+   "v_out"
+  ]
+ ]
+}

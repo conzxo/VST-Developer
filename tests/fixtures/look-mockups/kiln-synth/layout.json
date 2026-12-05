@@ -1,0 +1,330 @@
+{
+ "elements": [
+  {
+   "id": "k_tune",
+   "kind": "knob",
+   "x": 54,
+   "y": 58,
+   "w": 52,
+   "h": 52,
+   "label": "n_tune"
+  },
+  {
+   "id": "n_tune",
+   "kind": "label",
+   "x": 66.42,
+   "y": 119,
+   "w": 27.15,
+   "h": 16
+  },
+  {
+   "id": "v_tune",
+   "kind": "value",
+   "x": 42,
+   "y": 137,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_cutoff",
+   "kind": "knob",
+   "x": 166,
+   "y": 58,
+   "w": 52,
+   "h": 52,
+   "label": "n_cutoff"
+  },
+  {
+   "id": "n_cutoff",
+   "kind": "label",
+   "x": 174.09,
+   "y": 119,
+   "w": 35.8,
+   "h": 16
+  },
+  {
+   "id": "v_cutoff",
+   "kind": "value",
+   "x": 154,
+   "y": 137,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_res",
+   "kind": "knob",
+   "x": 278,
+   "y": 58,
+   "w": 52,
+   "h": 52,
+   "label": "n_res"
+  },
+  {
+   "id": "n_res",
+   "kind": "label",
+   "x": 272.33,
+   "y": 119,
+   "w": 63.34,
+   "h": 16
+  },
+  {
+   "id": "v_res",
+   "kind": "value",
+   "x": 266,
+   "y": 137,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_drive",
+   "kind": "knob",
+   "x": 390,
+   "y": 58,
+   "w": 52,
+   "h": 52,
+   "label": "n_drive"
+  },
+  {
+   "id": "n_drive",
+   "kind": "label",
+   "x": 400.38,
+   "y": 119,
+   "w": 31.24,
+   "h": 16
+  },
+  {
+   "id": "v_drive",
+   "kind": "value",
+   "x": 378,
+   "y": 137,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "m_wave",
+   "kind": "menu",
+   "x": 480,
+   "y": 70,
+   "w": 96,
+   "h": 28,
+   "label": "n_wave"
+  },
+  {
+   "id": "n_wave",
+   "kind": "label",
+   "x": 510.78,
+   "y": 119,
+   "w": 34.43,
+   "h": 16
+  },
+  {
+   "id": "s_glide",
+   "kind": "switch",
+   "x": 618,
+   "y": 72,
+   "w": 44,
+   "h": 24,
+   "label": "n_glide"
+  },
+  {
+   "id": "n_glide",
+   "kind": "label",
+   "x": 623.79,
+   "y": 119,
+   "w": 32.41,
+   "h": 16
+  },
+  {
+   "id": "k_att",
+   "kind": "knob",
+   "x": 54,
+   "y": 166,
+   "w": 52,
+   "h": 52,
+   "label": "n_att"
+  },
+  {
+   "id": "n_att",
+   "kind": "label",
+   "x": 61.09,
+   "y": 227,
+   "w": 37.8,
+   "h": 16
+  },
+  {
+   "id": "v_att",
+   "kind": "value",
+   "x": 42,
+   "y": 245,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_dec",
+   "kind": "knob",
+   "x": 166,
+   "y": 166,
+   "w": 52,
+   "h": 52,
+   "label": "n_dec"
+  },
+  {
+   "id": "n_dec",
+   "kind": "label",
+   "x": 173.09,
+   "y": 227,
+   "w": 37.8,
+   "h": 16
+  },
+  {
+   "id": "v_dec",
+   "kind": "value",
+   "x": 154,
+   "y": 245,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_sus",
+   "kind": "knob",
+   "x": 278,
+   "y": 166,
+   "w": 52,
+   "h": 52,
+   "label": "n_sus"
+  },
+  {
+   "id": "n_sus",
+   "kind": "label",
+   "x": 283.11,
+   "y": 227,
+   "w": 41.77,
+   "h": 16
+  },
+  {
+   "id": "v_sus",
+   "kind": "value",
+   "x": 266,
+   "y": 245,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_rel",
+   "kind": "knob",
+   "x": 390,
+   "y": 166,
+   "w": 52,
+   "h": 52,
+   "label": "n_rel"
+  },
+  {
+   "id": "n_rel",
+   "kind": "label",
+   "x": 393.25,
+   "y": 227,
+   "w": 45.5,
+   "h": 16
+  },
+  {
+   "id": "v_rel",
+   "kind": "value",
+   "x": 378,
+   "y": 245,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "d_env",
+   "kind": "display",
+   "x": 480,
+   "y": 166,
+   "w": 208,
+   "h": 92
+  },
+  {
+   "id": "keys",
+   "kind": "keyboard",
+   "x": 24,
+   "y": 300,
+   "w": 672,
+   "h": 240
+  }
+ ],
+ "rows": [
+  [
+   "k_tune",
+   "k_cutoff",
+   "k_res",
+   "k_drive",
+   "m_wave",
+   "s_glide"
+  ],
+  [
+   "n_tune",
+   "n_cutoff",
+   "n_res",
+   "n_drive",
+   "n_wave",
+   "n_glide"
+  ],
+  [
+   "v_tune",
+   "v_cutoff",
+   "v_res",
+   "v_drive"
+  ],
+  [
+   "k_att",
+   "k_dec",
+   "k_sus",
+   "k_rel"
+  ],
+  [
+   "n_att",
+   "n_dec",
+   "n_sus",
+   "n_rel"
+  ],
+  [
+   "v_att",
+   "v_dec",
+   "v_sus",
+   "v_rel"
+  ]
+ ],
+ "columns": [
+  [
+   "k_tune",
+   "n_tune",
+   "v_tune",
+   "k_att",
+   "n_att",
+   "v_att"
+  ],
+  [
+   "k_cutoff",
+   "n_cutoff",
+   "v_cutoff",
+   "k_dec",
+   "n_dec",
+   "v_dec"
+  ],
+  [
+   "k_res",
+   "n_res",
+   "v_res",
+   "k_sus",
+   "n_sus",
+   "v_sus"
+  ],
+  [
+   "k_drive",
+   "n_drive",
+   "v_drive",
+   "k_rel",
+   "n_rel",
+   "v_rel"
+  ]
+ ]
+}

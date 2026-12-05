@@ -1,0 +1,734 @@
+{
+ "elements": [
+  {
+   "id": "h_osc",
+   "kind": "heading",
+   "x": 134,
+   "y": 58,
+   "w": 277,
+   "h": 17
+  },
+  {
+   "id": "h_filter",
+   "kind": "heading",
+   "x": 629,
+   "y": 58,
+   "w": 277,
+   "h": 17
+  },
+  {
+   "id": "h_out",
+   "kind": "heading",
+   "x": 926,
+   "y": 58,
+   "w": 178,
+   "h": 17
+  },
+  {
+   "id": "k_shape",
+   "kind": "knob",
+   "x": 150.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_shape"
+  },
+  {
+   "id": "n_shape",
+   "kind": "label",
+   "x": 153.5,
+   "y": 147,
+   "w": 39.99,
+   "h": 16
+  },
+  {
+   "id": "v_shape",
+   "kind": "value",
+   "x": 135.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_detune",
+   "kind": "knob",
+   "x": 249.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_detune"
+  },
+  {
+   "id": "n_detune",
+   "kind": "label",
+   "x": 250.14,
+   "y": 147,
+   "w": 44.71,
+   "h": 16
+  },
+  {
+   "id": "v_detune",
+   "kind": "value",
+   "x": 234.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_sub",
+   "kind": "knob",
+   "x": 348.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_sub"
+  },
+  {
+   "id": "n_sub",
+   "kind": "label",
+   "x": 359.52,
+   "y": 147,
+   "w": 23.96,
+   "h": 16
+  },
+  {
+   "id": "v_sub",
+   "kind": "value",
+   "x": 333.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "d_scope",
+   "kind": "display",
+   "x": 428,
+   "y": 83,
+   "w": 184,
+   "h": 94
+  },
+  {
+   "id": "k_cutoff",
+   "kind": "knob",
+   "x": 645.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_cutoff"
+  },
+  {
+   "id": "n_cutoff",
+   "kind": "label",
+   "x": 649.09,
+   "y": 147,
+   "w": 38.8,
+   "h": 16
+  },
+  {
+   "id": "v_cutoff",
+   "kind": "value",
+   "x": 630.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_res",
+   "kind": "knob",
+   "x": 744.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_res"
+  },
+  {
+   "id": "n_res",
+   "kind": "label",
+   "x": 733.58,
+   "y": 147,
+   "w": 67.84,
+   "h": 16
+  },
+  {
+   "id": "v_res",
+   "kind": "value",
+   "x": 729.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_fenv",
+   "kind": "knob",
+   "x": 843.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_fenv"
+  },
+  {
+   "id": "n_fenv",
+   "kind": "label",
+   "x": 829.75,
+   "y": 147,
+   "w": 73.49,
+   "h": 16
+  },
+  {
+   "id": "v_fenv",
+   "kind": "value",
+   "x": 828.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_drive",
+   "kind": "knob",
+   "x": 942.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_drive"
+  },
+  {
+   "id": "n_drive",
+   "kind": "label",
+   "x": 948.63,
+   "y": 147,
+   "w": 33.74,
+   "h": 16
+  },
+  {
+   "id": "v_drive",
+   "kind": "value",
+   "x": 927.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_vol",
+   "kind": "knob",
+   "x": 1041.5,
+   "y": 88,
+   "w": 46,
+   "h": 46,
+   "label": "n_vol"
+  },
+  {
+   "id": "n_vol",
+   "kind": "label",
+   "x": 1041.2,
+   "y": 147,
+   "w": 46.61,
+   "h": 16
+  },
+  {
+   "id": "v_vol",
+   "kind": "value",
+   "x": 1026.5,
+   "y": 165,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "h_env",
+   "kind": "heading",
+   "x": 134,
+   "y": 194,
+   "w": 376,
+   "h": 17
+  },
+  {
+   "id": "h_motion",
+   "kind": "heading",
+   "x": 530,
+   "y": 194,
+   "w": 277,
+   "h": 17
+  },
+  {
+   "id": "h_keys",
+   "kind": "heading",
+   "x": 827,
+   "y": 194,
+   "w": 277,
+   "h": 17
+  },
+  {
+   "id": "k_att",
+   "kind": "knob",
+   "x": 150.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_att"
+  },
+  {
+   "id": "n_att",
+   "kind": "label",
+   "x": 153.09,
+   "y": 283,
+   "w": 40.8,
+   "h": 16
+  },
+  {
+   "id": "v_att",
+   "kind": "value",
+   "x": 135.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_dec",
+   "kind": "knob",
+   "x": 249.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_dec"
+  },
+  {
+   "id": "n_dec",
+   "kind": "label",
+   "x": 252.34,
+   "y": 283,
+   "w": 40.3,
+   "h": 16
+  },
+  {
+   "id": "v_dec",
+   "kind": "value",
+   "x": 234.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_sus",
+   "kind": "knob",
+   "x": 348.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_sus"
+  },
+  {
+   "id": "n_sus",
+   "kind": "label",
+   "x": 348.86,
+   "y": 283,
+   "w": 45.27,
+   "h": 16
+  },
+  {
+   "id": "v_sus",
+   "kind": "value",
+   "x": 333.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_rel",
+   "kind": "knob",
+   "x": 447.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_rel"
+  },
+  {
+   "id": "n_rel",
+   "kind": "label",
+   "x": 446,
+   "y": 283,
+   "w": 49,
+   "h": 16
+  },
+  {
+   "id": "v_rel",
+   "kind": "value",
+   "x": 432.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_rate",
+   "kind": "knob",
+   "x": 546.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_rate"
+  },
+  {
+   "id": "n_rate",
+   "kind": "label",
+   "x": 555.37,
+   "y": 283,
+   "w": 28.27,
+   "h": 16
+  },
+  {
+   "id": "v_rate",
+   "kind": "value",
+   "x": 531.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_depth",
+   "kind": "knob",
+   "x": 645.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_depth"
+  },
+  {
+   "id": "n_depth",
+   "kind": "label",
+   "x": 649.51,
+   "y": 283,
+   "w": 37.98,
+   "h": 16
+  },
+  {
+   "id": "v_depth",
+   "kind": "value",
+   "x": 630.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "k_delay",
+   "kind": "knob",
+   "x": 744.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_delay"
+  },
+  {
+   "id": "n_delay",
+   "kind": "label",
+   "x": 748.83,
+   "y": 283,
+   "w": 37.34,
+   "h": 16
+  },
+  {
+   "id": "v_delay",
+   "kind": "value",
+   "x": 729.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "oct",
+   "kind": "stepper",
+   "x": 835.5,
+   "y": 236,
+   "w": 62,
+   "h": 22,
+   "label": "n_oct"
+  },
+  {
+   "id": "l_oct",
+   "kind": "led",
+   "x": 863,
+   "y": 220,
+   "w": 7,
+   "h": 7
+  },
+  {
+   "id": "b_oct_dn",
+   "kind": "button",
+   "x": 835.5,
+   "y": 236,
+   "w": 26,
+   "h": 22
+  },
+  {
+   "id": "b_oct_up",
+   "kind": "button",
+   "x": 871.5,
+   "y": 236,
+   "w": 26,
+   "h": 22
+  },
+  {
+   "id": "n_oct",
+   "kind": "label",
+   "x": 843.55,
+   "y": 283,
+   "w": 45.9,
+   "h": 16
+  },
+  {
+   "id": "l_hold",
+   "kind": "led",
+   "x": 961.99,
+   "y": 220,
+   "w": 7,
+   "h": 7
+  },
+  {
+   "id": "b_hold",
+   "kind": "button",
+   "x": 952.49,
+   "y": 236,
+   "w": 26,
+   "h": 22,
+   "label": "n_hold"
+  },
+  {
+   "id": "n_hold",
+   "kind": "label",
+   "x": 950.3,
+   "y": 283,
+   "w": 30.38,
+   "h": 16
+  },
+  {
+   "id": "k_glide",
+   "kind": "knob",
+   "x": 1041.5,
+   "y": 224,
+   "w": 46,
+   "h": 46,
+   "label": "n_glide"
+  },
+  {
+   "id": "n_glide",
+   "kind": "label",
+   "x": 1047.04,
+   "y": 283,
+   "w": 34.91,
+   "h": 16
+  },
+  {
+   "id": "v_glide",
+   "kind": "value",
+   "x": 1026.5,
+   "y": 301,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "p_wheels",
+   "kind": "plate",
+   "x": 24,
+   "y": 372,
+   "w": 84,
+   "h": 200
+  },
+  {
+   "id": "w_pitch",
+   "kind": "wheel",
+   "x": 32,
+   "y": 388,
+   "w": 26,
+   "h": 140,
+   "label": "n_pitch"
+  },
+  {
+   "id": "w_mod",
+   "kind": "wheel",
+   "x": 74,
+   "y": 388,
+   "w": 26,
+   "h": 140,
+   "label": "n_mod"
+  },
+  {
+   "id": "n_pitch",
+   "kind": "label",
+   "x": 24,
+   "y": 538,
+   "w": 42,
+   "h": 16
+  },
+  {
+   "id": "n_mod",
+   "kind": "label",
+   "x": 66,
+   "y": 538,
+   "w": 42,
+   "h": 16
+  },
+  {
+   "id": "keys",
+   "kind": "keyboard",
+   "x": 124,
+   "y": 356,
+   "w": 990,
+   "h": 240
+  }
+ ],
+ "rows": [
+  [
+   "h_osc",
+   "h_filter",
+   "h_out"
+  ],
+  [
+   "k_shape",
+   "k_detune",
+   "k_sub",
+   "k_cutoff",
+   "k_res",
+   "k_fenv",
+   "k_drive",
+   "k_vol"
+  ],
+  [
+   "n_shape",
+   "n_detune",
+   "n_sub",
+   "n_cutoff",
+   "n_res",
+   "n_fenv",
+   "n_drive",
+   "n_vol"
+  ],
+  [
+   "v_shape",
+   "v_detune",
+   "v_sub",
+   "v_cutoff",
+   "v_res",
+   "v_fenv",
+   "v_drive",
+   "v_vol"
+  ],
+  [
+   "h_env",
+   "h_motion",
+   "h_keys"
+  ],
+  [
+   "k_att",
+   "k_dec",
+   "k_sus",
+   "k_rel",
+   "k_rate",
+   "k_depth",
+   "k_delay",
+   "oct",
+   "b_hold",
+   "k_glide"
+  ],
+  [
+   "n_att",
+   "n_dec",
+   "n_sus",
+   "n_rel",
+   "n_rate",
+   "n_depth",
+   "n_delay",
+   "n_oct",
+   "n_hold",
+   "n_glide"
+  ],
+  [
+   "v_att",
+   "v_dec",
+   "v_sus",
+   "v_rel",
+   "v_rate",
+   "v_depth",
+   "v_delay",
+   "v_glide"
+  ],
+  [
+   "w_pitch",
+   "w_mod"
+  ],
+  [
+   "n_pitch",
+   "n_mod"
+  ]
+ ],
+ "columns": [
+  [
+   "k_shape",
+   "n_shape",
+   "v_shape",
+   "k_att",
+   "n_att",
+   "v_att"
+  ],
+  [
+   "k_detune",
+   "n_detune",
+   "v_detune",
+   "k_dec",
+   "n_dec",
+   "v_dec"
+  ],
+  [
+   "k_sub",
+   "n_sub",
+   "v_sub",
+   "k_sus",
+   "n_sus",
+   "v_sus"
+  ],
+  [
+   "k_cutoff",
+   "n_cutoff",
+   "v_cutoff",
+   "k_depth",
+   "n_depth",
+   "v_depth"
+  ],
+  [
+   "k_res",
+   "n_res",
+   "v_res",
+   "k_delay",
+   "n_delay",
+   "v_delay"
+  ],
+  [
+   "k_fenv",
+   "n_fenv",
+   "v_fenv",
+   "oct",
+   "n_oct"
+  ],
+  [
+   "k_drive",
+   "n_drive",
+   "v_drive",
+   "b_hold",
+   "n_hold"
+  ],
+  [
+   "k_vol",
+   "n_vol",
+   "v_vol",
+   "k_glide",
+   "n_glide",
+   "v_glide"
+  ],
+  [
+   "k_rel",
+   "n_rel",
+   "v_rel"
+  ],
+  [
+   "k_rate",
+   "n_rate",
+   "v_rate"
+  ]
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "elements": [
+  {
+   "id": "d_wave",
+   "kind": "display",
+   "x": 24,
+   "y": 56,
+   "w": 672,
+   "h": 100
+  },
+  {
+   "id": "f_pos",
+   "kind": "fader",
+   "x": 58,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_pos"
+  },
+  {
+   "id": "n_pos",
+   "kind": "label",
+   "x": 48.52,
+   "y": 269,
+   "w": 46.95,
+   "h": 16
+  },
+  {
+   "id": "v_pos",
+   "kind": "value",
+   "x": 34,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "f_size",
+   "kind": "fader",
+   "x": 154,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_size"
+  },
+  {
+   "id": "n_size",
+   "kind": "label",
+   "x": 155.73,
+   "y": 269,
+   "w": 24.53,
+   "h": 16
+  },
+  {
+   "id": "v_size",
+   "kind": "value",
+   "x": 130,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "f_dens",
+   "kind": "fader",
+   "x": 250,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_dens"
+  },
+  {
+   "id": "n_dens",
+   "kind": "label",
+   "x": 242.33,
+   "y": 269,
+   "w": 43.34,
+   "h": 16
+  },
+  {
+   "id": "v_dens",
+   "kind": "value",
+   "x": 226,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "f_spread",
+   "kind": "fader",
+   "x": 346,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_spread"
+  },
+  {
+   "id": "n_spread",
+   "kind": "label",
+   "x": 339.05,
+   "y": 269,
+   "w": 41.91,
+   "h": 16
+  },
+  {
+   "id": "v_spread",
+   "kind": "value",
+   "x": 322,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "f_pitch",
+   "kind": "fader",
+   "x": 442,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_pitch"
+  },
+  {
+   "id": "n_pitch",
+   "kind": "label",
+   "x": 441.19,
+   "y": 269,
+   "w": 29.62,
+   "h": 16
+  },
+  {
+   "id": "v_pitch",
+   "kind": "value",
+   "x": 418,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "f_mix",
+   "kind": "fader",
+   "x": 538,
+   "y": 172,
+   "w": 28,
+   "h": 88,
+   "label": "n_mix"
+  },
+  {
+   "id": "n_mix",
+   "kind": "label",
+   "x": 541.52,
+   "y": 269,
+   "w": 20.95,
+   "h": 16
+  },
+  {
+   "id": "v_mix",
+   "kind": "value",
+   "x": 514,
+   "y": 287,
+   "w": 76,
+   "h": 15
+  },
+  {
+   "id": "s_freeze",
+   "kind": "switch",
+   "x": 600,
+   "y": 204,
+   "w": 96,
+   "h": 24,
+   "label": "n_freeze"
+  },
+  {
+   "id": "n_freeze",
+   "kind": "label",
+   "x": 628.63,
+   "y": 269,
+   "w": 38.74,
+   "h": 16
+  },
+  {
+   "id": "keys",
+   "kind": "keyboard",
+   "x": 24,
+   "y": 316,
+   "w": 672,
+   "h": 240
+  }
+ ],
+ "rows": [
+  [
+   "f_pos",
+   "f_size",
+   "f_dens",
+   "f_spread",
+   "f_pitch",
+   "f_mix",
+   "s_freeze"
+  ],
+  [
+   "n_pos",
+   "n_size",
+   "n_dens",
+   "n_spread",
+   "n_pitch",
+   "n_mix",
+   "n_freeze"
+  ],
+  [
+   "v_pos",
+   "v_size",
+   "v_dens",
+   "v_spread",
+   "v_pitch",
+   "v_mix"
+  ]
+ ],
+ "columns": [
+  [
+   "f_pos",
+   "n_pos",
+   "v_pos"
+  ],
+  [
+   "f_size",
+   "n_size",
+   "v_size"
+  ],
+  [
+   "f_dens",
+   "n_dens",
+   "v_dens"
+  ],
+  [
+   "f_spread",
+   "n_spread",
+   "v_spread"
+  ],
+  [
+   "f_pitch",
+   "n_pitch",
+   "v_pitch"
+  ],
+  [
+   "f_mix",
+   "n_mix",
+   "v_mix"
+  ]
+ ]
+}

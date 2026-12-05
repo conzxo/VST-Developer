@@ -1,0 +1,210 @@
+{
+ "controls": [
+  {
+   "id": "f_pos",
+   "node": "f_pos",
+   "kind": "fader",
+   "param": 0,
+   "value": 0.38,
+   "travel": 0.038
+  },
+  {
+   "id": "f_size",
+   "node": "f_size",
+   "kind": "fader",
+   "param": 1,
+   "value": 0.22,
+   "travel": 0.038
+  },
+  {
+   "id": "f_dens",
+   "node": "f_dens",
+   "kind": "fader",
+   "param": 2,
+   "value": 0.3,
+   "travel": 0.038
+  },
+  {
+   "id": "f_spread",
+   "node": "f_spread",
+   "kind": "fader",
+   "param": 3,
+   "value": 0.45,
+   "travel": 0.038
+  },
+  {
+   "id": "f_pitch",
+   "node": "f_pitch",
+   "kind": "fader",
+   "param": 4,
+   "value": 0.5,
+   "travel": 0.038
+  },
+  {
+   "id": "f_mix",
+   "node": "f_mix",
+   "kind": "fader",
+   "param": 5,
+   "value": 0.7,
+   "travel": 0.038
+  },
+  {
+   "id": "s_freeze",
+   "node": "s_freeze",
+   "kind": "toggle",
+   "param": 6,
+   "positions": 3,
+   "value": 0.0
+  },
+  {
+   "id": "key_w0",
+   "node": "key_w0",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w1",
+   "node": "key_w1",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w2",
+   "node": "key_w2",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w3",
+   "node": "key_w3",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w4",
+   "node": "key_w4",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w5",
+   "node": "key_w5",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w6",
+   "node": "key_w6",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w7",
+   "node": "key_w7",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w8",
+   "node": "key_w8",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w9",
+   "node": "key_w9",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w10",
+   "node": "key_w10",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w11",
+   "node": "key_w11",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w12",
+   "node": "key_w12",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w13",
+   "node": "key_w13",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w14",
+   "node": "key_w14",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b0",
+   "node": "key_b0",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b1",
+   "node": "key_b1",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b3",
+   "node": "key_b3",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b4",
+   "node": "key_b4",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b5",
+   "node": "key_b5",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b7",
+   "node": "key_b7",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b8",
+   "node": "key_b8",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b10",
+   "node": "key_b10",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b11",
+   "node": "key_b11",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b12",
+   "node": "key_b12",
+   "kind": "key",
+   "pressDeg": 3.6
+  }
+ ]
+}

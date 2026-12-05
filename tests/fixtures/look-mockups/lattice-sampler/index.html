@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 conz -->
+<!-- A test mockup: a granular sampler on cool grey, with faders. Not a product; it checks the owner's rules on a look unlike theirs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lattice granular sampler (test mockup)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #c6ccd2;
+    font-family: "Helvetica Neue", Helvetica, sans-serif; }
+  .window { position: relative; width: 720px; height: 556px; background: #e6e9ec; color: #20252b; border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(20, 30, 40, 0.2); }
+  header { position: absolute; left: 24px; right: 24px; top: 16px; display: flex; justify-content: space-between;
+    align-items: baseline; }
+  h1 { margin: 0; font-size: 20px; font-weight: 700; }
+  h1 small { margin-left: 10px; font-size: 13px; font-weight: 400; color: #5b636c; }
+  .sample { font-size: 13px; color: #5b636c; }
+  .sample b { font-weight: 500; color: #20252b; }
+  svg.wave { position: absolute; left: 24px; top: 56px; }
+  .bars rect { fill: #7d8791; }
+  .grain { fill: #2f5bd3; opacity: 0.16; }
+  .head { stroke: #2f5bd3; stroke-width: 2; }
+  .row { position: absolute; left: 24px; top: 172px; width: 672px; display: grid;
+    grid-template-columns: repeat(7, 96px); justify-items: center; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .ctl { height: 88px; display: grid; place-items: center; }
+  .fader { position: relative; width: 28px; height: 88px; cursor: ns-resize; outline: none; }
+  .fader::before { content: ""; position: absolute; left: 12px; top: 6px; bottom: 6px; width: 4px; border-radius: 2px;
+    background: linear-gradient(to top, #2f5bd3 calc(var(--v) * 100%), #b9bfc6 0); }
+  .fader::after { content: ""; position: absolute; left: 0; top: calc((1 - var(--v)) * 76px); width: 28px;
+    height: 12px; box-sizing: border-box; border-radius: 3px; background: #fbfcfd; border: 1px solid #8b939c; }
+  .fader:focus-visible, .switch:focus-visible { box-shadow: 0 0 0 2px #20252b; border-radius: 3px; }
+  .name { margin-top: 9px; font-size: 13px; line-height: 16px; }
+  .value { width: 76px; text-align: center; margin-top: 2px; font-size: 12px; line-height: 15px; color: #5b636c; font-variant-numeric: tabular-nums; }
+  .switch { width: 96px; height: 24px; display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 4px;
+    background: #d3d8dd; cursor: pointer; outline: none; font-size: 12px; line-height: 24px; text-align: center;
+    color: #5b636c; }
+  .switch span { border-radius: 4px; }
+  .switch[data-pos="0"] span:nth-child(1), .switch[data-pos="1"] span:nth-child(2),
+  .switch[data-pos="2"] span:nth-child(3) { background: #fbfcfd; color: #20252b; box-shadow: 0 1px 2px rgba(20, 30, 40, 0.25); }
+  .keys { position: absolute; left: 24px; top: 316px; width: 672px; height: 240px; }
+  .keys i { position: absolute; top: 0; box-sizing: border-box; }
+  .keys .white { height: 216px; background: #fbfcfd; border: 1px solid #b9bfc6; border-radius: 0 0 4px 4px; }
+  .keys .black { height: 136px; background: #2b3138; border-radius: 0 0 3px 3px; z-index: 1; }
+  .keys .white.down { background: #c9d5f5; }
+  .keys .black.down { background: #2f5bd3; }
+</style>
+</head>
+<body>
+<div class="window" data-window>
+  <header>
+    <h1>Lattice<small>Granular sampler</small></h1>
+    <span class="sample">Sample <b>Glass bowl, 4.2 s</b></span>
+  </header>
+  <svg class="wave" id="d_wave" data-kind="display" width="672" height="100" viewBox="0 0 672 100" aria-label="The sample, with the grains being played">
+    <g class="bars" id="bars"></g>
+    <g id="grains"></g>
+    <line class="head" id="head" x1="0" x2="0" y1="0" y2="100"/>
+  </svg>
+  <div class="row">
+    <div class="cell"><div class="ctl"><div class="fader grain-k" id="f_pos" data-kind="fader" data-label="n_pos" data-out="v_pos" data-row="faders" data-col="c1" data-range="0,100" data-unit="%" data-value="0.38"></div></div>
+      <div class="name" id="n_pos" data-kind="label" data-row="names" data-col="c1">Position</div>
+      <div class="value" id="v_pos" data-kind="value" data-row="values" data-col="c1"></div></div>
+    <div class="cell"><div class="ctl"><div class="fader grain-k" id="f_size" data-kind="fader" data-label="n_size" data-out="v_size" data-row="faders" data-col="c2" data-range="10,500" data-unit="ms" data-value="0.22"></div></div>
+      <div class="name" id="n_size" data-kind="label" data-row="names" data-col="c2">Size</div>
+      <div class="value" id="v_size" data-kind="value" data-row="values" data-col="c2"></div></div>
+    <div class="cell"><div class="ctl"><div class="fader grain-k" id="f_dens" data-kind="fader" data-label="n_dens" data-out="v_dens" data-row="faders" data-col="c3" data-range="1,60" data-unit="per s" data-value="0.3"></div></div>
+      <div class="name" id="n_dens" data-kind="label" data-row="names" data-col="c3">Density</div>
+      <div class="value" id="v_dens" data-kind="value" data-row="values" data-col="c3"></div></div>
+    <div class="cell"><div class="ctl"><div class="fader grain-k" id="f_spread" data-kind="fader" data-label="n_spread" data-out="v_spread" data-row="faders" data-col="c4" data-range="0,100" data-unit="%" data-value="0.45"></div></div>
+      <div class="name" id="n_spread" data-kind="label" data-row="names" data-col="c4">Spread</div>
+      <div class="value" id="v_spread" data-kind="value" data-row="values" data-col="c4"></div></div>
+    <div class="cell"><div class="ctl"><div class="fader" id="f_pitch" data-kind="fader" data-label="n_pitch" data-out="v_pitch" data-row="faders" data-col="c5" data-range="-24,24" data-unit="st" data-value="0.5"></div></div>
+      <div class="name" id="n_pitch" data-kind="label" data-row="names" data-col="c5">Pitch</div>
+      <div class="value" id="v_pitch" data-kind="value" data-row="values" data-col="c5"></div></div>
+    <div class="cell"><div class="ctl"><div class="fader" id="f_mix" data-kind="fader" data-label="n_mix" data-out="v_mix" data-row="faders" data-col="c6" data-range="0,100" data-unit="%" data-value="0.7"></div></div>
+      <div class="name" id="n_mix" data-kind="label" data-row="names" data-col="c6">Mix</div>
+      <div class="value" id="v_mix" data-kind="value" data-row="values" data-col="c6"></div></div>
+    <div class="cell"><div class="ctl"><div class="switch" id="s_freeze" data-kind="switch" data-label="n_freeze" data-positions="3" data-pos="0" data-row="faders" aria-label="Freeze">
+        <span>Off</span><span>Hold</span><span>Loop</span></div></div>
+      <div class="name" id="n_freeze" data-kind="label" data-row="names">Freeze</div></div>
+  </div>
+  <div class="keys" id="keys" data-kind="keyboard" data-octaves="2" aria-label="Keyboard"></div>
+</div>
+<script src="../mock.js"></script>
+<script>
+  // A made-up sample's outline, and the grains the faders ask for: position, size, how many, how far they spread.
+  let bars = '';
+  for (let i = 0; i < 168; i++) {
+    const t = i / 168;
+    const h = 6 + 86 * Math.abs(Math.sin(i * 0.37) * Math.sin(i * 0.053 + 0.4)) * (1 - 0.6 * t);
+    bars += `<rect x="${i * 4}" y="${(100 - h) / 2}" width="2" height="${h}"/>`;
+  }
+  document.getElementById('bars').innerHTML = bars;
+  const v = (id) => Number(document.getElementById(id).dataset.value);
+  function draw() {
+    const pos = v('f_pos') * 672, size = 8 + v('f_size') * 80, n = 2 + Math.round(v('f_dens') * 10);
+    const spread = v('f_spread') * 200;
+    let g = '';
+    for (let i = 0; i < n; i++) {
+      const x = Math.max(0, Math.min(672 - size, pos + spread * Math.sin(i * 2.4) - size / 2));
+      g += `<rect class="grain" x="${x}" y="0" width="${size}" height="100"/>`;
+    }
+    document.getElementById('grains').innerHTML = g;
+    document.getElementById('head').setAttribute('x1', pos);
+    document.getElementById('head').setAttribute('x2', pos);
+  }
+  for (const k of document.querySelectorAll('.grain-k')) k.addEventListener('turn', draw);
+  draw();
+</script>
+</body>
+</html>

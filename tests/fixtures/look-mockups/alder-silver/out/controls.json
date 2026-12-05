@@ -1,0 +1,407 @@
+{
+ "controls": [
+  {
+   "id": "k_shape",
+   "node": "k_shape",
+   "kind": "knob",
+   "param": 0,
+   "value": 0.35
+  },
+  {
+   "id": "k_detune",
+   "node": "k_detune",
+   "kind": "knob",
+   "param": 1,
+   "value": 0.56
+  },
+  {
+   "id": "k_sub",
+   "node": "k_sub",
+   "kind": "knob",
+   "param": 2,
+   "value": 0.5
+  },
+  {
+   "id": "k_cutoff",
+   "node": "k_cutoff",
+   "kind": "knob",
+   "param": 3,
+   "value": 0.55
+  },
+  {
+   "id": "k_res",
+   "node": "k_res",
+   "kind": "knob",
+   "param": 4,
+   "value": 0.3
+  },
+  {
+   "id": "k_fenv",
+   "node": "k_fenv",
+   "kind": "knob",
+   "param": 5,
+   "value": 0.62
+  },
+  {
+   "id": "k_drive",
+   "node": "k_drive",
+   "kind": "knob",
+   "param": 6,
+   "value": 0.3
+  },
+  {
+   "id": "k_vol",
+   "node": "k_vol",
+   "kind": "knob",
+   "param": 7,
+   "value": 0.82
+  },
+  {
+   "id": "k_att",
+   "node": "k_att",
+   "kind": "knob",
+   "param": 8,
+   "value": 0.22
+  },
+  {
+   "id": "k_dec",
+   "node": "k_dec",
+   "kind": "knob",
+   "param": 9,
+   "value": 0.4
+  },
+  {
+   "id": "k_sus",
+   "node": "k_sus",
+   "kind": "knob",
+   "param": 10,
+   "value": 0.75
+  },
+  {
+   "id": "k_rel",
+   "node": "k_rel",
+   "kind": "knob",
+   "param": 11,
+   "value": 0.5
+  },
+  {
+   "id": "k_rate",
+   "node": "k_rate",
+   "kind": "knob",
+   "param": 12,
+   "value": 0.3
+  },
+  {
+   "id": "k_depth",
+   "node": "k_depth",
+   "kind": "knob",
+   "param": 13,
+   "value": 0.2
+  },
+  {
+   "id": "k_delay",
+   "node": "k_delay",
+   "kind": "knob",
+   "param": 14,
+   "value": 0.35
+  },
+  {
+   "id": "oct",
+   "kind": "stepper",
+   "param": 15,
+   "positions": 5,
+   "value": 0.5
+  },
+  {
+   "id": "l_oct",
+   "node": "l_oct",
+   "kind": "led",
+   "follows": "oct",
+   "color": [
+    3.2,
+    0.1,
+    0.02
+   ],
+   "lit": "off-center"
+  },
+  {
+   "id": "b_oct_dn",
+   "node": "b_oct_dn",
+   "kind": "button",
+   "steps": "oct",
+   "by": -1
+  },
+  {
+   "id": "b_oct_up",
+   "node": "b_oct_up",
+   "kind": "button",
+   "steps": "oct",
+   "by": 1
+  },
+  {
+   "id": "l_hold",
+   "node": "l_hold",
+   "kind": "led",
+   "follows": "b_hold",
+   "color": [
+    3.2,
+    0.1,
+    0.02
+   ]
+  },
+  {
+   "id": "b_hold",
+   "node": "b_hold",
+   "kind": "footswitch",
+   "param": 20,
+   "value": 0.0
+  },
+  {
+   "id": "k_glide",
+   "node": "k_glide",
+   "kind": "knob",
+   "param": 21,
+   "value": 0.1
+  },
+  {
+   "id": "w_pitch",
+   "node": "w_pitch",
+   "kind": "wheel",
+   "param": 22,
+   "value": 0.5,
+   "rangeDeg": 60,
+   "spring": true
+  },
+  {
+   "id": "w_mod",
+   "node": "w_mod",
+   "kind": "wheel",
+   "param": 23,
+   "value": 0.2,
+   "rangeDeg": 60,
+   "spring": false
+  },
+  {
+   "id": "key_w0",
+   "node": "key_w0",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w1",
+   "node": "key_w1",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w2",
+   "node": "key_w2",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w3",
+   "node": "key_w3",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w4",
+   "node": "key_w4",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w5",
+   "node": "key_w5",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w6",
+   "node": "key_w6",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w7",
+   "node": "key_w7",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w8",
+   "node": "key_w8",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w9",
+   "node": "key_w9",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w10",
+   "node": "key_w10",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w11",
+   "node": "key_w11",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w12",
+   "node": "key_w12",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w13",
+   "node": "key_w13",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w14",
+   "node": "key_w14",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w15",
+   "node": "key_w15",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w16",
+   "node": "key_w16",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w17",
+   "node": "key_w17",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w18",
+   "node": "key_w18",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w19",
+   "node": "key_w19",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w20",
+   "node": "key_w20",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_w21",
+   "node": "key_w21",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b0",
+   "node": "key_b0",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b1",
+   "node": "key_b1",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b3",
+   "node": "key_b3",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b4",
+   "node": "key_b4",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b5",
+   "node": "key_b5",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b7",
+   "node": "key_b7",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b8",
+   "node": "key_b8",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b10",
+   "node": "key_b10",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b11",
+   "node": "key_b11",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b12",
+   "node": "key_b12",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b14",
+   "node": "key_b14",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b15",
+   "node": "key_b15",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b17",
+   "node": "key_b17",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b18",
+   "node": "key_b18",
+   "kind": "key",
+   "pressDeg": 3.6
+  },
+  {
+   "id": "key_b19",
+   "node": "key_b19",
+   "kind": "key",
+   "pressDeg": 3.6
+  }
+ ]
+}

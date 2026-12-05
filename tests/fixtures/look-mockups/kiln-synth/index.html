@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 conz -->
+<!-- A test mockup: a dark mono synth in charcoal and ochre. Not a product; it checks the owner's rules on a look unlike theirs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiln mono synth (test mockup)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #151413;
+    font-family: Futura, "Gill Sans", sans-serif; }
+  .window { position: relative; width: 720px; height: 540px; background: #252220; color: #e9e3d7; border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+  header { position: absolute; left: 24px; right: 24px; top: 16px; display: flex; justify-content: space-between;
+    align-items: baseline; }
+  h1 { margin: 0; font-size: 21px; font-weight: 500; letter-spacing: 0.5px; }
+  h1 small { margin-left: 10px; font-size: 13px; color: #a39a8c; letter-spacing: 0; }
+  .preset { font-size: 13px; color: #a39a8c; }
+  .preset b { font-weight: 500; color: #e9e3d7; }
+  .rows { position: absolute; left: 24px; top: 58px; width: 672px; display: grid;
+    grid-template-columns: repeat(6, 112px); row-gap: 14px; justify-items: center; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .ctl { height: 52px; display: grid; place-items: center; }
+  .knob { width: 52px; height: 52px; border-radius: 50%; background: #3b3632; border-top: 1px solid #5a524b;
+    box-sizing: border-box; display: grid; place-items: center; cursor: ns-resize; outline: none; }
+  .knob::after { content: ""; grid-area: 1 / 1; width: 3px; height: 15px; border-radius: 1.5px; background: #d9a441;
+    transform: rotate(calc(-135deg + var(--v) * 270deg)) translateY(-11px); }
+  .knob:focus-visible, .menu:focus-visible, .switch:focus-visible { box-shadow: 0 0 0 2px #e9e3d7; }
+  .name { margin-top: 9px; font-size: 13px; line-height: 16px; }
+  .value { width: 76px; text-align: center; margin-top: 2px; font-size: 12px; line-height: 15px; color: #a39a8c; font-variant-numeric: tabular-nums; }
+  .menu { position: relative; width: 96px; height: 28px; box-sizing: border-box; border: 1px solid #5a524b;
+    border-radius: 3px; display: flex; align-items: center; justify-content: space-between; padding: 0 9px;
+    font-size: 13px; cursor: pointer; outline: none; }
+  .menu::after { content: ""; border: 4px solid transparent; border-top: 5px solid #a39a8c; margin-top: 4px; }
+  .list { display: none; position: absolute; left: -1px; top: 30px; width: 96px; margin: 0; padding: 3px 0;
+    list-style: none; background: #2f2b28; border: 1px solid #5a524b; border-radius: 3px; z-index: 2;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); }
+  .list.open { display: block; }
+  .list li { position: relative; height: 22px; line-height: 22px; padding-left: 20px; font-size: 13px; }
+  .list li:hover { background: #3b3632; }
+  .list li[aria-selected="true"]::before { content: ""; position: absolute; left: 8px; top: 7px;
+    border: 4px solid transparent; border-left: 6px solid #ffffff; }
+  .switch { width: 44px; height: 24px; border-radius: 12px; background: #3b3632; position: relative; cursor: pointer;
+    outline: none; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #a39a8c; transition: left 90ms ease-out; }
+  .switch[data-pos="1"] { background: #6b5323; }
+  .switch[data-pos="1"]::after { left: 23px; background: #d9a441; }
+  .env { grid-column: 5 / span 2; width: 208px; height: 92px; }
+  .env path { fill: none; stroke: #d9a441; stroke-width: 2; stroke-linejoin: round; }
+  .env line { stroke: #4a443e; }
+  .env text { font-size: 10px; fill: #a39a8c; }
+  .keys { position: absolute; left: 24px; top: 300px; width: 672px; height: 240px; }
+  .keys i { position: absolute; top: 0; box-sizing: border-box; }
+  .keys .white { height: 216px; background: #e9e3d7; border-right: 2px solid #252220; border-radius: 0 0 3px 3px; }
+  .keys .black { height: 136px; background: #11100f; border-radius: 0 0 2px 2px; z-index: 1; }
+  .keys .white.down { background: #d9a441; }
+  .keys .black.down { background: #8a6a2b; }
+</style>
+</head>
+<body>
+<div class="window" data-window>
+  <header>
+    <h1>Kiln<small>Mono synth</small></h1>
+    <span class="preset">Preset <b>Low ember</b></span>
+  </header>
+  <div class="rows">
+    <div class="cell"><div class="ctl"><div class="knob" id="k_tune" data-kind="knob" data-label="n_tune" data-out="v_tune" data-row="r1" data-col="c1" data-range="-12,12" data-unit="st" data-value="0.5"></div></div>
+      <div class="name" id="n_tune" data-kind="label" data-row="n1" data-col="c1">Tune</div>
+      <div class="value" id="v_tune" data-kind="value" data-row="v1" data-col="c1"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_cutoff" data-kind="knob" data-label="n_cutoff" data-out="v_cutoff" data-row="r1" data-col="c2" data-range="40,12000" data-unit="Hz" data-value="0.18"></div></div>
+      <div class="name" id="n_cutoff" data-kind="label" data-row="n1" data-col="c2">Cutoff</div>
+      <div class="value" id="v_cutoff" data-kind="value" data-row="v1" data-col="c2"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_res" data-kind="knob" data-label="n_res" data-out="v_res" data-row="r1" data-col="c3" data-range="0,100" data-unit="%" data-value="0.42"></div></div>
+      <div class="name" id="n_res" data-kind="label" data-row="n1" data-col="c3">Resonance</div>
+      <div class="value" id="v_res" data-kind="value" data-row="v1" data-col="c3"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_drive" data-kind="knob" data-label="n_drive" data-out="v_drive" data-row="r1" data-col="c4" data-range="0,100" data-unit="%" data-value="0.3"></div></div>
+      <div class="name" id="n_drive" data-kind="label" data-row="n1" data-col="c4">Drive</div>
+      <div class="value" id="v_drive" data-kind="value" data-row="v1" data-col="c4"></div></div>
+    <div class="cell"><div class="ctl"><div class="menu" id="m_wave" data-kind="menu" data-label="n_wave" data-list="l_wave" data-row="r1">
+        <span class="menu-value">Saw</span>
+        <ul class="list" id="l_wave"><li aria-selected="true">Saw</li><li>Square</li><li>Triangle</li><li>Sine</li><li>Noise</li></ul>
+      </div></div>
+      <div class="name" id="n_wave" data-kind="label" data-row="n1">Wave</div></div>
+    <div class="cell"><div class="ctl"><div class="switch" id="s_glide" data-kind="switch" data-label="n_glide" data-positions="2" data-pos="1" data-row="r1" aria-label="Glide"></div></div>
+      <div class="name" id="n_glide" data-kind="label" data-row="n1">Glide</div></div>
+
+    <div class="cell"><div class="ctl"><div class="knob env-k" id="k_att" data-kind="knob" data-label="n_att" data-out="v_att" data-row="r2" data-col="c1" data-range="1,2000" data-unit="ms" data-value="0.02"></div></div>
+      <div class="name" id="n_att" data-kind="label" data-row="n2" data-col="c1">Attack</div>
+      <div class="value" id="v_att" data-kind="value" data-row="v2" data-col="c1"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob env-k" id="k_dec" data-kind="knob" data-label="n_dec" data-out="v_dec" data-row="r2" data-col="c2" data-range="1,2000" data-unit="ms" data-value="0.22"></div></div>
+      <div class="name" id="n_dec" data-kind="label" data-row="n2" data-col="c2">Decay</div>
+      <div class="value" id="v_dec" data-kind="value" data-row="v2" data-col="c2"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob env-k" id="k_sus" data-kind="knob" data-label="n_sus" data-out="v_sus" data-row="r2" data-col="c3" data-range="0,100" data-unit="%" data-value="0.55"></div></div>
+      <div class="name" id="n_sus" data-kind="label" data-row="n2" data-col="c3">Sustain</div>
+      <div class="value" id="v_sus" data-kind="value" data-row="v2" data-col="c3"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob env-k" id="k_rel" data-kind="knob" data-label="n_rel" data-out="v_rel" data-row="r2" data-col="c4" data-range="1,4000" data-unit="ms" data-value="0.12"></div></div>
+      <div class="name" id="n_rel" data-kind="label" data-row="n2" data-col="c4">Release</div>
+      <div class="value" id="v_rel" data-kind="value" data-row="v2" data-col="c4"></div></div>
+    <svg class="env" id="d_env" data-kind="display" viewBox="0 0 208 92" aria-label="The amp envelope">
+      <line x1="0" x2="208" y1="80" y2="80"/>
+      <path id="env"/>
+      <text x="0" y="92">Amp envelope</text>
+    </svg>
+  </div>
+  <div class="keys" id="keys" data-kind="keyboard" data-octaves="2" aria-label="Keyboard"></div>
+</div>
+<script src="../mock.js"></script>
+<script>
+  // The envelope's shape follows its four knobs: each time gets a share of the width, sustain sets the level.
+  const v = (id) => Number(document.getElementById(id).dataset.value);
+  function draw() {
+    const a = 8 + v('k_att') * 50, d = 8 + v('k_dec') * 50, r = 8 + v('k_rel') * 50, s = 76 - v('k_sus') * 72;
+    const hold = 208 - a - d - r;
+    document.getElementById('env').setAttribute('d', `M0,80 L${a},4 L${a + d},${s} L${a + d + hold},${s} L208,80`);
+  }
+  for (const k of document.querySelectorAll('.env-k')) k.addEventListener('turn', draw);
+  draw();
+</script>
+</body>
+</html>

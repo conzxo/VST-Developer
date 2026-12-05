@@ -1,0 +1,16 @@
+{
+  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. The panel's targets are its own measured views (lookViews), matched from the angle to the owner's photo of the hardware that inspired it (panel median 0.66, 0.57 to 0.77): bare light metal, no clear coat, a dark slot over the keys.",
+  "model": "out/model.glb",
+  "controls": "out/controls.json",
+  "materials": [
+    "mat_panel"
+  ],
+  "targets": {
+    "mat_panel": {
+      "top": 0.919,
+      "angled": 0.657,
+      "side": 0.605,
+      "back": 0.837
+    }
+  }
+}

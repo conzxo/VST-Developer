@@ -1,0 +1,7 @@
+{
+  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py.",
+  "model": "out/model.glb",
+  "controls": "out/controls.json",
+  "materials": [],
+  "targets": {}
+}

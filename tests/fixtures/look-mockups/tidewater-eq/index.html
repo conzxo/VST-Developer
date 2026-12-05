@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 conz -->
+<!-- A test mockup: a flat five-band EQ on warm paper. Not a product; it checks the owner's rules on a look unlike theirs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidewater EQ (test mockup)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #cdc8be;
+    font-family: "Avenir Next", Avenir, sans-serif; }
+  .window { position: relative; width: 720px; height: 420px; background: #efeae0; color: #1f2421; border-radius: 6px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18); }
+  header { position: absolute; left: 24px; right: 24px; top: 18px; display: flex; justify-content: space-between;
+    align-items: baseline; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .preset { font-size: 13px; color: #4a514c; }
+  .preset b { font-weight: 500; color: #1f2421; }
+  svg.curve { position: absolute; left: 24px; top: 58px; overflow: visible; }
+  .grid line { stroke: #d6d0c4; stroke-width: 1; }
+  .grid line.zero { stroke: #bfb8aa; }
+  .grid text { font-size: 10px; fill: #6b716c; }
+  .trace { fill: none; stroke: #1d7a72; stroke-width: 2; }
+  .band { fill: #efeae0; stroke: #1d7a72; stroke-width: 1.5; }
+  .band.sel { fill: #1d7a72; }
+  .knobs { position: absolute; left: 24px; top: 286px; width: 672px; display: grid;
+    grid-template-columns: repeat(6, 1fr); justify-items: center; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .knob { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: ns-resize;
+    outline: none; background: conic-gradient(from 225deg, #1d7a72 calc(var(--v) * 270deg),
+    #d8d2c6 0 270deg, transparent 0); }
+  .knob::before { content: ""; grid-area: 1 / 1; width: 38px; height: 38px; border-radius: 50%; background: #f8f4ed; }
+  .knob::after { content: ""; grid-area: 1 / 1; width: 2px; height: 12px; border-radius: 1px; background: #1f2421;
+    transform: rotate(calc(-135deg + var(--v) * 270deg)) translateY(-9px); }
+  .knob:focus-visible { box-shadow: 0 0 0 2px #1f2421; }
+  .name { margin-top: 10px; font-size: 13px; line-height: 16px; }
+  .name.sel { color: #1d7a72; font-weight: 600; }
+  .value { width: 76px; text-align: center; margin-top: 2px; font-size: 12px; line-height: 15px; color: #4a514c; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="window" data-window>
+  <header>
+    <h1>Tidewater</h1>
+    <span class="preset">Preset <b>Gentle tilt</b></span>
+  </header>
+  <svg class="curve" id="d_curve" data-kind="display" width="672" height="200" viewBox="0 0 672 200" aria-label="The EQ curve">
+    <g class="grid">
+      <line x1="0" x2="672" y1="20" y2="20"/><line class="zero" x1="0" x2="672" y1="100" y2="100"/>
+      <line x1="0" x2="672" y1="180" y2="180"/>
+      <line x1="157" x2="157" y1="0" y2="200"/><line x1="381" x2="381" y1="0" y2="200"/>
+      <line x1="605" x2="605" y1="0" y2="200"/>
+      <text x="4" y="16">+12 dB</text><text x="4" y="96">0 dB</text><text x="4" y="176">-12 dB</text>
+      <text x="161" y="196">100 Hz</text><text x="385" y="196">1 kHz</text><text x="609" y="196">10 kHz</text>
+    </g>
+    <path class="trace" id="trace"/>
+    <g id="bands"></g>
+  </svg>
+  <div class="knobs">
+    <div class="cell"><div class="knob" id="k_low" data-kind="knob" data-label="n_low" data-out="v_low" data-row="knobs" data-col="c1" data-range="-12,12" data-unit="dB" data-value="0.425" data-x="40" data-w="90"></div>
+      <div class="name" id="n_low" data-kind="label" data-row="names" data-col="c1">Low</div>
+      <div class="value" id="v_low" data-kind="value" data-row="values" data-col="c1"></div></div>
+    <div class="cell"><div class="knob" id="k_lowmid" data-kind="knob" data-label="n_lowmid" data-out="v_lowmid" data-row="knobs" data-col="c2" data-range="-12,12" data-unit="dB" data-value="0.575" data-x="140" data-w="60"></div>
+      <div class="name" id="n_lowmid" data-kind="label" data-row="names" data-col="c2">Low mid</div>
+      <div class="value" id="v_lowmid" data-kind="value" data-row="values" data-col="c2"></div></div>
+    <div class="cell"><div class="knob" id="k_mid" data-kind="knob" data-label="n_mid" data-out="v_mid" data-row="knobs" data-col="c3" data-range="-12,12" data-unit="dB" data-value="0.3875" data-x="330" data-w="60"></div>
+      <div class="name sel" id="n_mid" data-kind="label" data-row="names" data-col="c3">Mid</div>
+      <div class="value" id="v_mid" data-kind="value" data-row="values" data-col="c3"></div></div>
+    <div class="cell"><div class="knob" id="k_highmid" data-kind="knob" data-label="n_highmid" data-out="v_highmid" data-row="knobs" data-col="c4" data-range="-12,12" data-unit="dB" data-value="0.6625" data-x="500" data-w="60"></div>
+      <div class="name" id="n_highmid" data-kind="label" data-row="names" data-col="c4">High mid</div>
+      <div class="value" id="v_highmid" data-kind="value" data-row="values" data-col="c4"></div></div>
+    <div class="cell"><div class="knob" id="k_high" data-kind="knob" data-label="n_high" data-out="v_high" data-row="knobs" data-col="c5" data-range="-12,12" data-unit="dB" data-value="0.525" data-x="625" data-w="90"></div>
+      <div class="name" id="n_high" data-kind="label" data-row="names" data-col="c5">High</div>
+      <div class="value" id="v_high" data-kind="value" data-row="values" data-col="c5"></div></div>
+    <div class="cell"><div class="knob" id="k_out" data-kind="knob" data-label="n_out" data-out="v_out" data-row="knobs" data-col="c6" data-range="-12,12" data-unit="dB" data-value="0.5"></div>
+      <div class="name" id="n_out" data-kind="label" data-row="names" data-col="c6">Output</div>
+      <div class="value" id="v_out" data-kind="value" data-row="values" data-col="c6"></div></div>
+  </div>
+</div>
+<script src="../mock.js"></script>
+<script>
+  // The curve is the sum of one bell per band, drawn from the knobs, so turning a band's knob moves its part of it.
+  const bands = [...document.querySelectorAll('.knob[data-x]')];
+  const gainAt = (x) => bands.reduce((g, b) => {
+    const db = -12 + 24 * Number(b.dataset.value);
+    return g + db * Math.exp(-(((x - Number(b.dataset.x)) / Number(b.dataset.w)) ** 2));
+  }, 0);
+  const yAt = (x) => 100 - (gainAt(x) * 80) / 12;
+  function draw() {
+    let d = '';
+    for (let x = 0; x <= 672; x += 4) d += `${x ? 'L' : 'M'}${x},${yAt(x).toFixed(1)}`;
+    document.getElementById('trace').setAttribute('d', d);
+    document.getElementById('bands').innerHTML = bands.map((b) =>
+      `<circle class="band${b.id === 'k_mid' ? ' sel' : ''}" r="5" cx="${b.dataset.x}" cy="${yAt(Number(b.dataset.x)).toFixed(1)}"/>`).join('');
+  }
+  for (const b of bands) b.addEventListener('turn', draw);
+  draw();
+</script>
+</body>
+</html>

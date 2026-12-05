@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 conz -->
+<!-- A test mockup: Alder, a 37-key mono synth, one layout in two finishes after the two references the owner liked
+     in the first reference hunt: black between walnut end panels. Chunky black knobs with white pointer lines, an oscilloscope screen, pitch and
+     mod wheels, two arrow buttons for the octave and a latching Hold, each with one LED. Not a product. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alder mono synth, black finish (test mockup)</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111318;
+    font-family: Futura, "Avenir Next", sans-serif; }
+  .window { position: relative; width: 1138px; height: 596px; background: #141517; color: #ecebe6; border-radius: 5px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+  header { position: absolute; left: 24px; top: 16px; display: flex; align-items: baseline; gap: 10px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  h1 + span { font-size: 13px; color: #a7a9ad; }
+  .rows { position: absolute; left: 124px; top: 58px; width: 990px; display: grid;
+    grid-template-columns: repeat(10, 99px); justify-items: center; }
+  .head { grid-column: span 3; justify-self: stretch; margin: 0 10px 8px; height: 16px; font-size: 11px; line-height: 14px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #ecebe6; border-bottom: 1px solid #8a8c90; }
+  .head.two { grid-column: span 2; }
+  .head.four { grid-column: span 4; }
+  .gap { grid-column: span 2; }
+  .cell { display: flex; flex-direction: column; align-items: center; }
+  .ctl { height: 56px; display: grid; place-items: center; }
+  .knob { width: 46px; height: 46px; border-radius: 50%; background: #1b1c1e; box-shadow: 0 0 0 5px #151618, 0 4px 0 5px #05060a;
+    display: grid; place-items: center; cursor: ns-resize; outline: none; }
+  .knob::after { content: ""; grid-area: 1 / 1; width: 3px; height: 15px; border-radius: 1.5px; background: #f2f2ee;
+    transform: rotate(calc(-135deg + var(--v) * 270deg)) translateY(-9px); }
+  .knob:focus-visible, .btn:focus-visible, .wheel:focus-visible { box-shadow: 0 0 0 2px #ecebe6; }
+  .name { margin-top: 8px; font-size: 13px; line-height: 16px; letter-spacing: 0.5px; }
+  .value { width: 76px; text-align: center; margin-top: 2px; font-size: 12px; line-height: 15px; color: #a7a9ad;
+    font-variant-numeric: tabular-nums; }
+  .screen { grid-column: span 2; width: 184px; height: 94px; background: #08090a; border-radius: 3px; }
+  .screen path { fill: none; stroke: #ffb35c; stroke-width: 2; stroke-linejoin: round; }
+  .screen line { stroke: #1c1f22; }
+  .screen text { font-size: 10px; fill: #ffb35c; letter-spacing: 1px; text-transform: uppercase; }
+  .btn { width: 26px; height: 22px; border-radius: 3px; background: #1b1c1e; box-shadow: 0 0 0 3px #0d0e0f;
+    display: grid; place-items: center; cursor: pointer; outline: none; }
+  .btn.dn::after, .btn.up::after { content: ""; border: 5px solid transparent; }
+  .btn.dn::after { border-top: 7px solid #f2f2ee; margin-top: 7px; }
+  .btn.up::after { border-bottom: 7px solid #f2f2ee; margin-bottom: 7px; }
+  .pair { display: flex; gap: 10px; position: relative; }
+  .hold { position: relative; }
+  .lamp { position: absolute; left: calc(50% - 3.5px); top: -16px; width: 7px; height: 7px; border-radius: 50%;
+    background: #4a0d08; box-shadow: 0 0 0 2px #0d0e0f; }
+  .lamp.on { background: #ff5a3a; }
+  .wheels { position: absolute; left: 24px; top: 372px; width: 84px; height: 200px; background: #0e0f10;
+    border-radius: 4px; }
+  .wheel { position: absolute; top: 16px; width: 26px; height: 140px; border-radius: 3px; cursor: ns-resize; outline: none;
+    background: repeating-linear-gradient(#1c1d1f 0 3px, #2c2e31 3px 6px); }
+  .wheel::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: #f2f2ee;
+    top: calc(68px - (var(--v) - 0.5) * 100px); }
+  .wheels .name { position: absolute; top: 166px; width: 42px; margin: 0; text-align: center; }
+  .keys { position: absolute; left: 124px; top: 356px; width: 990px; height: 240px; }
+  .keys i { position: absolute; top: 0; box-sizing: border-box; }
+  .keys .white { height: 216px; background: #f2eee4; border-right: 2px solid #141517; border-radius: 0 0 3px 3px; }
+  .keys .black { height: 136px; background: #121315; border-radius: 0 0 2px 2px; z-index: 1; }
+  .keys .white.down { background: #f3c79c; }
+  .keys .black.down { background: #6a4a2e; }
+</style>
+</head>
+<body>
+<div class="window" data-window>
+  <header><h1>Alder</h1><span>Mono synth</span></header>
+  <div class="rows">
+    <div class="head" id="h_osc" data-kind="heading" data-row="h1">Oscillators</div>
+    <div class="gap"></div>
+    <div class="head" id="h_filter" data-kind="heading" data-row="h1">Filter</div>
+    <div class="head two" id="h_out" data-kind="heading" data-row="h1">Output</div>
+
+    <div class="cell"><div class="ctl"><div class="knob scope-k" id="k_shape" data-kind="knob" data-label="n_shape" data-out="v_shape" data-row="r1" data-col="c1" data-range="0,100" data-unit="%" data-value="0.35"></div></div>
+      <div class="name" id="n_shape" data-kind="label" data-row="n1" data-col="c1">Shape</div>
+      <div class="value" id="v_shape" data-kind="value" data-row="v1" data-col="c1"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_detune" data-kind="knob" data-label="n_detune" data-out="v_detune" data-row="r1" data-col="c2" data-range="-50,50" data-unit="ct" data-value="0.56"></div></div>
+      <div class="name" id="n_detune" data-kind="label" data-row="n1" data-col="c2">Detune</div>
+      <div class="value" id="v_detune" data-kind="value" data-row="v1" data-col="c2"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_sub" data-kind="knob" data-label="n_sub" data-out="v_sub" data-row="r1" data-col="c3" data-range="0,100" data-unit="%" data-value="0.5"></div></div>
+      <div class="name" id="n_sub" data-kind="label" data-row="n1" data-col="c3">Sub</div>
+      <div class="value" id="v_sub" data-kind="value" data-row="v1" data-col="c3"></div></div>
+    <svg class="screen" id="d_scope" data-kind="display" viewBox="0 0 184 94" aria-label="The oscillator's wave">
+      <line x1="0" x2="184" y1="44" y2="44"/>
+      <path id="wave"/>
+      <text x="8" y="86">Oscillator</text>
+    </svg>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_cutoff" data-kind="knob" data-label="n_cutoff" data-out="v_cutoff" data-row="r1" data-col="c6" data-range="20,16000" data-unit="Hz" data-value="0.55"></div></div>
+      <div class="name" id="n_cutoff" data-kind="label" data-row="n1" data-col="c6">Cutoff</div>
+      <div class="value" id="v_cutoff" data-kind="value" data-row="v1" data-col="c6"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_res" data-kind="knob" data-label="n_res" data-out="v_res" data-row="r1" data-col="c7" data-range="0,100" data-unit="%" data-value="0.3"></div></div>
+      <div class="name" id="n_res" data-kind="label" data-row="n1" data-col="c7">Resonance</div>
+      <div class="value" id="v_res" data-kind="value" data-row="v1" data-col="c7"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_fenv" data-kind="knob" data-label="n_fenv" data-out="v_fenv" data-row="r1" data-col="c8" data-range="-100,100" data-unit="%" data-value="0.62"></div></div>
+      <div class="name" id="n_fenv" data-kind="label" data-row="n1" data-col="c8">Env amount</div>
+      <div class="value" id="v_fenv" data-kind="value" data-row="v1" data-col="c8"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_drive" data-kind="knob" data-label="n_drive" data-out="v_drive" data-row="r1" data-col="c9" data-range="0,100" data-unit="%" data-value="0.3"></div></div>
+      <div class="name" id="n_drive" data-kind="label" data-row="n1" data-col="c9">Drive</div>
+      <div class="value" id="v_drive" data-kind="value" data-row="v1" data-col="c9"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_vol" data-kind="knob" data-label="n_vol" data-out="v_vol" data-row="r1" data-col="c10" data-range="-60,6" data-unit="dB" data-value="0.82"></div></div>
+      <div class="name" id="n_vol" data-kind="label" data-row="n1" data-col="c10">Volume</div>
+      <div class="value" id="v_vol" data-kind="value" data-row="v1" data-col="c10"></div></div>
+
+    <div class="head four" id="h_env" data-kind="heading" data-row="h2" style="margin-top: 14px">Envelope</div>
+    <div class="head" id="h_motion" data-kind="heading" data-row="h2" style="margin-top: 14px">Motion</div>
+    <div class="head" id="h_keys" data-kind="heading" data-row="h2" style="margin-top: 14px">Keys</div>
+
+    <div class="cell"><div class="ctl"><div class="knob" id="k_att" data-kind="knob" data-label="n_att" data-out="v_att" data-row="r2" data-col="c1" data-range="1,4000" data-unit="ms" data-value="0.22"></div></div>
+      <div class="name" id="n_att" data-kind="label" data-row="n2" data-col="c1">Attack</div>
+      <div class="value" id="v_att" data-kind="value" data-row="v2" data-col="c1"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_dec" data-kind="knob" data-label="n_dec" data-out="v_dec" data-row="r2" data-col="c2" data-range="1,4000" data-unit="ms" data-value="0.4"></div></div>
+      <div class="name" id="n_dec" data-kind="label" data-row="n2" data-col="c2">Decay</div>
+      <div class="value" id="v_dec" data-kind="value" data-row="v2" data-col="c2"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_sus" data-kind="knob" data-label="n_sus" data-out="v_sus" data-row="r2" data-col="c3" data-range="0,100" data-unit="%" data-value="0.75"></div></div>
+      <div class="name" id="n_sus" data-kind="label" data-row="n2" data-col="c3">Sustain</div>
+      <div class="value" id="v_sus" data-kind="value" data-row="v2" data-col="c3"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_rel" data-kind="knob" data-label="n_rel" data-out="v_rel" data-row="r2" data-col="c4" data-range="1,8000" data-unit="ms" data-value="0.5"></div></div>
+      <div class="name" id="n_rel" data-kind="label" data-row="n2" data-col="c4">Release</div>
+      <div class="value" id="v_rel" data-kind="value" data-row="v2" data-col="c4"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_rate" data-kind="knob" data-label="n_rate" data-out="v_rate" data-row="r2" data-col="c5" data-range="0,12" data-unit="Hz" data-value="0.3"></div></div>
+      <div class="name" id="n_rate" data-kind="label" data-row="n2" data-col="c5">Rate</div>
+      <div class="value" id="v_rate" data-kind="value" data-row="v2" data-col="c5"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_depth" data-kind="knob" data-label="n_depth" data-out="v_depth" data-row="r2" data-col="c6" data-range="0,100" data-unit="%" data-value="0.2"></div></div>
+      <div class="name" id="n_depth" data-kind="label" data-row="n2" data-col="c6">Depth</div>
+      <div class="value" id="v_depth" data-kind="value" data-row="v2" data-col="c6"></div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_delay" data-kind="knob" data-label="n_delay" data-out="v_delay" data-row="r2" data-col="c7" data-range="0,2000" data-unit="ms" data-value="0.35"></div></div>
+      <div class="name" id="n_delay" data-kind="label" data-row="n2" data-col="c7">Delay</div>
+      <div class="value" id="v_delay" data-kind="value" data-row="v2" data-col="c7"></div></div>
+    <div class="cell"><div class="ctl"><div class="pair" id="oct" data-kind="stepper" data-label="n_oct" data-positions="5" data-value="0.5" data-row="r2" data-col="c8">
+        <div class="lamp" id="l_oct" data-kind="led" data-follows="oct" data-lit="off-center"></div>
+        <div class="btn dn" id="b_oct_dn" data-kind="button" data-steps="oct" data-by="-1" aria-label="Octave down"></div>
+        <div class="btn up" id="b_oct_up" data-kind="button" data-steps="oct" data-by="1" aria-label="Octave up"></div></div></div>
+      <div class="name" id="n_oct" data-kind="label" data-row="n2" data-col="c8">Octave</div></div>
+    <div class="cell"><div class="ctl"><div class="hold">
+        <div class="lamp" id="l_hold" data-kind="led" data-follows="b_hold"></div>
+        <div class="btn" id="b_hold" data-kind="button" data-label="n_hold" data-value="0" data-row="r2" data-col="c9" aria-label="Hold"></div></div></div>
+      <div class="name" id="n_hold" data-kind="label" data-row="n2" data-col="c9">Hold</div></div>
+    <div class="cell"><div class="ctl"><div class="knob" id="k_glide" data-kind="knob" data-label="n_glide" data-out="v_glide" data-row="r2" data-col="c10" data-range="0,2000" data-unit="ms" data-value="0.1"></div></div>
+      <div class="name" id="n_glide" data-kind="label" data-row="n2" data-col="c10">Glide</div>
+      <div class="value" id="v_glide" data-kind="value" data-row="v2" data-col="c10"></div></div>
+  </div>
+  <div class="wheels" id="p_wheels" data-kind="plate">
+    <div class="wheel" id="w_pitch" data-kind="wheel" data-spring data-label="n_pitch" data-row="wh" data-value="0.5" style="left: 8px" aria-label="Pitch"></div>
+    <div class="wheel" id="w_mod" data-kind="wheel" data-label="n_mod" data-row="wh" data-value="0.2" style="left: 50px" aria-label="Mod"></div>
+    <div class="name" id="n_pitch" data-kind="label" data-row="whn" style="left: 0">Pitch</div>
+    <div class="name" id="n_mod" data-kind="label" data-row="whn" style="left: 42px">Mod</div>
+  </div>
+  <div class="keys" id="keys" data-kind="keyboard" data-octaves="3" aria-label="Keyboard"></div>
+</div>
+<script src="../mock.js"></script>
+<script>
+  // The screen draws two cycles of the oscillator: a saw at Shape 0 that turns into a square at 1.
+  const v = (id) => Number(document.getElementById(id).dataset.value);
+  function draw() {
+    const k = v('k_shape');
+    let d = '';
+    for (let x = 4; x <= 180; x += 2) {
+      const f = ((x - 4) / 88) % 1, saw = 1 - 2 * f, sq = f < 0.5 ? 1 : -1;
+      d += `${x === 4 ? 'M' : 'L'}${x},${(44 - 30 * ((1 - k) * saw + k * sq)).toFixed(1)}`;
+    }
+    document.getElementById('wave').setAttribute('d', d);
+  }
+  for (const k of document.querySelectorAll('.scope-k')) k.addEventListener('turn', draw);
+  draw();
+</script>
+</body>
+</html>
