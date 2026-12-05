@@ -9,7 +9,8 @@ import { addLookKit, KIT_LOOK } from '../lib/kit.mjs';
 
 const cli = fileURLToPath(new URL('../bin/add-look-kit.mjs', import.meta.url));
 // build/ is plugin-window/build.sh's output, not the kit's.
-const walk = (d) => readdirSync(d).filter((f) => f !== '.DS_Store' && f !== 'build')
+// build/ and studio/out/ are made on the user's machine and git-ignored: not part of the kit as shipped.
+const walk = (d) => readdirSync(d).filter((f) => f !== '.DS_Store' && f !== 'build' && !(f === 'out' && d.endsWith('studio')))
   .flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const rel = (f) => relative(KIT_LOOK, f).split(sep).join('/');
 const isBinary = (f) => readFileSync(f).subarray(0, 8192).includes(0);

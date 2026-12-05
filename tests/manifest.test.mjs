@@ -7,7 +7,7 @@ const json = (path) => JSON.parse(read(path));
 
 test('plugin.json names the plugin, version, author and license', () => {
   const p = json('.claude-plugin/plugin.json');
-  assert.equal(p.name, 'vst-development');
+  assert.equal(p.name, 'vst-developer');
   assert.equal(p.version, '0.1.0');
   assert.equal(p.author.name, 'conz');
   assert.equal(p.license, 'MIT');
@@ -16,7 +16,8 @@ test('plugin.json names the plugin, version, author and license', () => {
 test('marketplace.json lists the plugin from this folder with the same description', () => {
   const m = json('.claude-plugin/marketplace.json');
   const p = json('.claude-plugin/plugin.json');
-  assert.equal(m.name, 'vst-development');
+  assert.equal(m.name, 'vst-developer');
+  assert.equal(m.plugins[0].name, 'vst-developer');
   assert.equal(m.plugins.length, 1);
   assert.equal(m.plugins[0].source, './');
   assert.equal(m.plugins[0].description, p.description);
@@ -24,8 +25,8 @@ test('marketplace.json lists the plugin from this folder with the same descripti
 
 test('package.json is the npx package for the public repo', () => {
   const pkg = json('package.json');
-  assert.equal(pkg.name, '@conzxo/vst-development');
-  assert.equal(pkg.repository, 'github:conzxo/VST-Development');
+  assert.equal(pkg.name, '@conzxo/vst-developer');
+  assert.equal(pkg.repository, 'github:conzxo/VST-Developer');
   assert.equal(pkg.engines.node, '>=18');
   // A glob after --test needs Node 21+; the runner lists the files itself so Node 18 and 20 work too.
   assert.equal(pkg.scripts.test, 'node tests/run.mjs');
@@ -41,4 +42,21 @@ test('LICENSE is MIT with conz as the holder', () => {
   const text = read('LICENSE');
   assert.ok(text.startsWith('MIT License'));
   assert.match(text, /conz/);
+});
+
+test('the README is VST Developer\'s, with its app icon on top', () => {
+  const readme = read('README.md');
+  assert.match(readme, /^<h1 align="center">VST Developer/);
+  assert.match(readme, /<img src="assets\/logo\.svg" alt="VST Developer logo[^"]*"/);
+  assert.match(readme, /\/plugin marketplace add conzxo\/VST-Developer/);
+  assert.match(readme, /\/plugin install vst-developer@vst-developer/);
+  assert.ok(!/VST[- ]Development|vst-development@/.test(readme), 'the old name is gone from the README');
+});
+
+test('the logo is an iOS-style app icon: 1024 square, the rounded-square corner, a gradient', () => {
+  const svg = read('assets/logo.svg');
+  assert.match(svg, /viewBox="0 0 1024 1024"/);
+  assert.match(svg, /<rect width="1024" height="1024" rx="229"/);
+  assert.match(svg, /<linearGradient/);
+  assert.match(svg, /role="img" aria-label="VST Developer logo/);
 });
