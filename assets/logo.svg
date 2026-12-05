@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="VST Developer logo: a small synth with three knobs, a screen and a keyboard, on blue">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#5AA9FF"/>
+      <stop offset="0.55" stop-color="#2F6FE0"/>
+      <stop offset="1" stop-color="#1B3C9A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.42" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="229" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="229" fill="url(#glow)"/>
+  <rect x="150" y="230" width="724" height="564" rx="64" fill="#FFFFFF"/>
+  <rect x="196" y="282" width="196" height="112" rx="18" fill="#1B3C9A"/>
+  <path d="M218 360 L 262 312 L 300 346 L 340 300 L 370 330" fill="none" stroke="#A9D2FF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="486" cy="338" r="52" fill="#1B3C9A"/>
+  <path d="M486 338 L 508 304" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="618" cy="338" r="52" fill="#1B3C9A"/>
+  <path d="M618 338 L 640 304" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="750" cy="338" r="52" fill="#1B3C9A"/>
+  <path d="M750 338 L 772 304" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+  <rect x="196" y="438" width="632" height="314" rx="22" fill="#1B3C9A"/>
+  <path d="M201 450 H283 V726 Q283 740 269 740 H215 Q201 740 201 726 Z" fill="#FFFFFF"/>
+  <path d="M291 450 H373 V726 Q373 740 359 740 H305 Q291 740 291 726 Z" fill="#FFFFFF"/>
+  <path d="M381 450 H463 V726 Q463 740 449 740 H395 Q381 740 381 726 Z" fill="#FFFFFF"/>
+  <path d="M471 450 H553 V726 Q553 740 539 740 H485 Q471 740 471 726 Z" fill="#FFFFFF"/>
+  <path d="M561 450 H643 V726 Q643 740 629 740 H575 Q561 740 561 726 Z" fill="#FFFFFF"/>
+  <path d="M651 450 H733 V726 Q733 740 719 740 H665 Q651 740 651 726 Z" fill="#FFFFFF"/>
+  <path d="M741 450 H823 V726 Q823 740 809 740 H755 Q741 740 741 726 Z" fill="#FFFFFF"/>
+  <rect x="262" y="450" width="51" height="174" rx="12" fill="#0F245E"/>
+  <rect x="352" y="450" width="51" height="174" rx="12" fill="#0F245E"/>
+  <rect x="532" y="450" width="51" height="174" rx="12" fill="#0F245E"/>
+  <rect x="622" y="450" width="51" height="174" rx="12" fill="#0F245E"/>
+  <rect x="712" y="450" width="51" height="174" rx="12" fill="#0F245E"/>
+</svg>
