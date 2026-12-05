@@ -1,0 +1,7 @@
+{
+  "note": "What the viewer shows: the model, its controls, the materials the checks measure, and the targets they are held to. Paths are from this file's folder.",
+  "model": "demo/out/enclosure.glb",
+  "controls": "demo/out/enclosure.controls.json",
+  "materials": ["mat_enclosure", "mat_knob_metal", "mat_knob_top", "mat_chrome", "mat_led_funnel"],
+  "targets": {}
+}
