@@ -3,7 +3,8 @@
 Any reference a user gives (a photo, a product page, a reel or video, a screenshot of another plugin, a piece of
 hardware) gets this much study before anything is built. Worked examples: study-examples.md.
 
-1. **Gather all of it.** Every view the reference offers: watch the whole video, find the full shot (a keyboard reel's
+1. **Gather all of it,** in the order of [image-sources.md](image-sources.md): the maker's official product images
+   first. Every view the reference offers: watch the whole video, find the full shot (a keyboard reel's
    main view showed only half the instrument), every side of hardware, close-ups of parts, loose parts on white, and
    one shot with a known size. Rank them and name the one sharp photo to beat. Downloads only with the user's OK.
 2. **Write what makes it work.** A short list in plain words before any modeling: material and sheen, light direction
@@ -21,9 +22,9 @@ hardware) gets this much study before anything is built. Worked examples: study-
    biggest difference first; write down any difference left.
 6. **A live preview** the user can click (knobs that turn, keys and buttons that press) as early as possible, and a
    rendered still for each round.
-7. **Own design, borrowed finish.** Match the level of finish; the layout, name, logo, artwork and trade dress are the
-   user's own. For a clone, the clean-room rules decide what crosses. The reference's maker and product names stay out
-   of the user's product.
+7. **Own design, borrowed finish.** Match the level of finish. Patterns carry over (zones, order, rows, grouping,
+   spacing); exact positions, names, logos, artwork and trade dress never do: those are the user's own. For a clone,
+   the clean-room rules decide what crosses. The reference's maker and product names stay out of the user's product.
 8. **Keep what was learned.** Each round's feedback, its cause and its fix go in the user's fix log and preferences, and
    what they liked or turned down in the style profile, so the next round doesn't repeat it.
 

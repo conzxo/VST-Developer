@@ -1,5 +1,5 @@
 {
-  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. Lit by clean-product (Plan 2c): strips left and right, soft lights above and behind, so the light panel mirrors a gradient, never a lamp. The panel's targets are its measured views under that light (lookViews, 2026-12-05); spread is the top view's p90 minus p10, its falloff.",
+  "note": "The workshop preview of this test mockup: open kit/look/viewer/?look=<this file>. Built by build_mockups.py. Lit by clean-product (Plan 2c): strips left and right, soft lights above and behind, so the light panel mirrors a gradient, never a lamp. The panel's targets are its measured views under that light (lookViews, 2026-12-05); spread is the top view's p90 minus p10, its falloff. Since 2026-12-05 the panel is bead-blasted-aluminum (rough 0.42, a fine grain with no direction), fitted to a photo of the real finish (0.59 from the top), and measured again.",
   "model": "out/model.glb",
   "controls": "out/controls.json",
   "light": "clean-product",
@@ -8,15 +8,15 @@
   ],
   "targets": {
     "mat_panel": {
-      "top": 0.743,
-      "angled": 0.574,
-      "side": 0.782,
-      "back": 0.786
+      "top": 0.622,
+      "angled": 0.603,
+      "side": 0.685,
+      "back": 0.715
     }
   },
   "spread": {
     "mat_panel": {
-      "top": 0.055
+      "top": 0.063
     }
   }
 }

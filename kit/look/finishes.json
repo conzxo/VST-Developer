@@ -182,7 +182,7 @@
       "coat_roughness": 0,
       "sheen": 0,
       "sheen_roughness": 0,
-      "anisotropy": 0.8,
+      "anisotropy": 0.3,
       "map": "brushed",
       "color": "#f5f6f6",
       "parts": [
@@ -199,14 +199,14 @@
     },
     "bead-blasted-aluminum": {
       "family": "metal",
-      "roughness": 0.55,
+      "roughness": 0.42,
       "metallic": 1,
       "coat": 0,
       "coat_roughness": 0,
       "sheen": 0,
       "sheen_roughness": 0,
       "anisotropy": 0,
-      "map": null,
+      "map": "blasted",
       "color": "#f5f6f6",
       "parts": [
         "face",
@@ -216,7 +216,7 @@
         "clean-product",
         "pedal-top"
       ],
-      "source": "physicallybased.info (CC0): Aluminum [0.916, 0.923, 0.924]"
+      "source": "physicallybased.info (CC0): Aluminum [0.916, 0.923, 0.924]; roughness fitted to a maker's photo of a coarse blasted panel (0.59 from the top)"
     },
     "anodized-aluminum": {
       "family": "metal",

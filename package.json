@@ -4,6 +4,8 @@
   "description": "VST Developer for Claude Code: build audio plugins that look, sound and work like the best commercial ones.",
   "license": "MIT",
   "repository": "github:conzxo/VST-Developer",
+  "bin": { "vst-developer": "bin/install.mjs" },
+  "files": ["bin/install.mjs"],
   "type": "module",
   "engines": { "node": ">=18" },
   "scripts": { "test": "node tests/run.mjs" }

@@ -356,3 +356,45 @@ test('black alder is lit by clean-product, neutral, with its panel measured in e
     assert.ok(x > 0 && x < 0.1, `${v} ${x}: black reads black, never gray`);
   }
 });
+
+// Plan 2c Task 8: the builder takes named finishes (kit/look/finishes.json) as well as the old tuples.
+const panelOf = (m) => `
+import sys; sys.path.insert(0, ${JSON.stringify(CHECKS)})
+from _glb import read_glb
+doc, _ = read_glb(${JSON.stringify(DIR)} + "${m}/out/model.glb")
+ids = [i for i, x in enumerate(doc["materials"]) if x["name"] == "mat_panel"]
+assert len(ids) == 1, ids
+panel = doc["materials"][ids[0]]
+prims = [p for mesh in doc["meshes"] for p in mesh["primitives"] if p.get("material") == ids[0]]
+`;
+
+// The owner, 2026-12-05: "I don't think the actual minilogue has a brushed look.... I think its more grained";
+// the maker's design page says a coarse blasted finish, and its photo's panel reads 0.59 from the top.
+test('silver alder\'s panel is blasted aluminum, grained with no direction', { skip: NEEDS_NUMPY }, () => {
+  const r = pyCode(panelOf('alder-silver') + `
+ext = panel.get("extensions", {})
+assert "KHR_materials_anisotropy" not in ext, ("no brushing", ext)
+assert abs(panel["pbrMetallicRoughness"]["roughnessFactor"] - 0.42) <= 0.01, panel["pbrMetallicRoughness"]
+assert "normalTexture" in panel, "a normal map"
+assert panel.get("pbrMetallicRoughness", {}).get("metallicFactor", 1) == 1, "metal"
+assert "KHR_materials_clearcoat" not in ext, "no coat"
+`);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('mapped panels carry UVs and tangents', { skip: NEEDS_NUMPY }, () => {
+  const r = pyCode(panelOf('alder-silver') + `
+assert prims, "the panel is used"
+for p in prims:
+    assert "TANGENT" in p["attributes"] and "TEXCOORD_0" in p["attributes"], p["attributes"].keys()
+`);
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('old tuple specs still build the same', { skip: NEEDS_NUMPY }, () => {
+  const r = pyCode(panelOf('alder-black') + `
+pbr = panel["pbrMetallicRoughness"]
+assert abs(pbr["roughnessFactor"] - 0.48) < 1e-3 and abs(pbr.get("metallicFactor", 1) - 0.5) < 1e-3, pbr
+`);
+  assert.equal(r.status, 0, r.stderr);
+});

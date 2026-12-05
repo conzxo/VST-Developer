@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { uiDocs, SECTIONS as REFERENCE_SECTIONS } from '../lib/styles.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = join(root, 'skills/look/reference/ui');
@@ -13,8 +14,8 @@ const SECTIONS = ['## The whole look', '## Materials and color', '## Light and c
                   '## Building it'];
 const MIN_WORDS = 1500;
 
-const styleDocs = () => readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'README.md'
-  && f !== 'photoreal-plate-method.md').sort();
+// The photoreal styles; styles promoted from references are listed in their own table and checked apart.
+const styleDocs = () => uiDocs(dir).photoreal;
 const words = (t) => t.split(/\s+/).filter(Boolean).length;
 
 test('the folder holds Markdown only: no picture, font or data file ships', () => {
@@ -32,6 +33,14 @@ test('the index lists every style doc, and every doc it lists exists', () => {
   for (const f of styleDocs()) assert.ok(linked.includes(f), `the index leaves out ${f}`);
   assert.ok(linked.includes('photoreal-plate-method.md'), 'the index links the method');
   assert.equal(styleDocs().length, 11);
+});
+
+test('a style promoted from references has the reference sections, in order, and no em dash', () => {
+  for (const f of uiDocs(dir).references) {
+    const t = read(f);
+    assert.deepEqual(t.split('\n').filter((l) => l.startsWith('## ')).map((l) => l.slice(3)), REFERENCE_SECTIONS, f);
+    assert.ok(!/—/.test(t), `${f}: an em dash`);
+  }
 });
 
 test('every style doc has the six sections, in order, and real depth', () => {

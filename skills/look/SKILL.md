@@ -26,15 +26,23 @@ profile, ask once before making it: it lives outside the project. Make it only a
 ## 2. A reference, or the hunt
 
 - **The user gave a reference** (a photo, a product page, a video, a piece of hardware): study it before building,
-  in the eight steps of reference/study-a-reference.md. Worked examples: reference/study-examples.md.
+  in the eight steps of reference/study-a-reference.md, gathering pictures in the order of
+  reference/image-sources.md (the maker's official images first). Worked examples: reference/study-examples.md.
 - **The user described a look but has no picture:** run the hunt (reference/reference-hunt.md) as a subagent in the
   background, so the session keeps going. It comes back with a contact sheet of 8 to 12 pictures
   (`bin/contact-sheet.mjs`); ask which are right, which are close and what's off, which are wrong; go again until
   the user is satisfied or says stop. Update the profile from each round's answers.
+- **The user says it looks wrong or not right,** and it's modeled on something real (a product, a finish, hardware
+  they own): before changing a number, ask in one line, "May I look up photos of <the thing> to measure against?"
+  Only on a yes, gather its views and a close-up of the finish, measure them, and fit the finish and light to the
+  numbers (reference/reference-hunt.md, "When the user says it looks wrong"). Without a yes, ask what's off instead.
+- **The user wants a style made from references** (everything about a product or photos, kept for every plugin they
+  make): reference/styles-from-references.md. Styles stay private; one ships only on the user's word.
 - **A keyboard synth or instrument:** reference/instrument.md, and the kit's keyboard demo.
 - **Photoreal hardware quality:** reference/ui/README.md indexes eleven finished instrument styles, each
-  described in depth (materials and measured colors, light, layout, every asset). Pick the closest, build to its
-  numbers with the user's own design, and hold the result to it at 100 percent zoom.
+  described in depth (materials and measured colors, light, layout, every asset);
+  `node "${CLAUDE_PLUGIN_ROOT}/bin/styles.mjs" list` adds the user's own styles. Pick the closest, build to its numbers
+  with the user's own design, and hold the result to it at 100 percent zoom.
 
 ## 3. Always a 3D render first
 

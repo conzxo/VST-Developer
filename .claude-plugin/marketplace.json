@@ -1,0 +1,11 @@
+{
+  "name": "vst-developer",
+  "owner": { "name": "conz" },
+  "plugins": [
+    {
+      "name": "vst-developer",
+      "source": "./",
+      "description": "Build audio plugins that look, sound and work like the best commercial ones: design first, a real 3D look, measured accuracy, installers, and a store if you want one."
+    }
+  ]
+}

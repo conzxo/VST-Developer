@@ -58,9 +58,12 @@ test('metals carry measured colors', () => {
 test('rubber has sheen, brushed metal has anisotropy, gloss has a coat', () => {
   const m = F.finishes;
   assert.ok(m['soft-touch-rubber'].sheen > 0);
-  assert.equal(m['brushed-aluminum'].anisotropy, 0.8);
+  assert.equal(m['brushed-aluminum'].anisotropy, 0.3); // 0.8 flattened the panel to gray paint in the viewer (Task 8)
   assert.equal(m['brushed-aluminum'].map, 'brushed');
   assert.equal(m['glossy-plastic'].coat, 1);
+  // Fitted to the maker's photo of a coarse blasted aluminum panel (0.59 from the top): rough 0.42, a fine grain.
+  assert.equal(m['bead-blasted-aluminum'].roughness, 0.42);
+  assert.equal(m['bead-blasted-aluminum'].map, 'blasted');
 });
 
 test('a finish on a part it does not list names the ones that do', () => {

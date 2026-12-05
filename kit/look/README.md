@@ -9,6 +9,8 @@ the checks, and two demos. The `look` skill puts it in your project's `look/` fo
 | `ViewConstants.h` | Every number the look depends on: camera, light, floor, control feel. Blender, the preview page, the checks and the plugin all read this one file. | nothing |
 | `constants.py` | Reads `ViewConstants.h` for the Python scripts. | Python 3.9+ |
 | `studio/` | The studio light: three light files and the scripts that make and fit them to your reference photo. | Python with numpy (scipy to fit) |
+| `finishes.json`, `finishes.py` | The named finishes (rubber, plastic, metal, wood): the parts each may go on and the light each reads right in. | Python |
+| `maps/`, `make_maps.py` | The small tiling maps the finishes and screens use (brushing, stipple, grain, wood, screen grids, an LED's glow), made here, never downloaded. | Python with numpy and Pillow |
 | `viewer/` | The live preview page, with three.js bundled so it works offline. Serve it with `node <suite>/bin/serve-look.mjs look`. | a browser |
 | `checks/` | Scripts that measure the look: silhouettes, heights, luminance per material in four views, rings, color, alignment, AI tells. | Python with numpy and Pillow; Node for `align.mjs` and `ai-tells.mjs` |
 | `demo/` | A neutral pedal enclosure built by a Blender script, to see the light, metal and shadows at once. | Blender 4.5 to rebuild |

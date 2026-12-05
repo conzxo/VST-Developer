@@ -1,0 +1,8 @@
+{
+  "name": "vst-developer",
+  "version": "0.1.0",
+  "description": "Build audio plugins that look, sound and work like the best commercial ones: design first, a real 3D look, measured accuracy, installers, and a store if you want one.",
+  "author": { "name": "conz" },
+  "license": "MIT",
+  "keywords": ["vst", "audio-plugin", "au", "iplug2", "dsp", "3d-ui", "skills"]
+}

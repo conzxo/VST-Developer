@@ -33,6 +33,9 @@ Give the subagent this, filled in:
 > `{"round": N, "description": "...", "searches": [...], "candidates": [{"direction", "title", "image", "source",
 > "shows", "matches": [...]}]}`. Save no pictures. Steer toward: <what was liked>; away from: <what wasn't>.
 
+When the user names a real product, its pictures come in the order of [image-sources.md](image-sources.md): the
+maker's official product images first, then the next best only for the angles still missing.
+
 Then write the sheet and open it for the user:
 
 ```bash
@@ -61,3 +64,25 @@ is `round-<N+1>`.
 - **A picture saved "just to look at".** Show it from its source; saving needs the user's OK.
 - **The trade's words only.** The user's own words find what they mean; the trade's words find what it's called. Use
   both.
+
+## When the user says it looks wrong
+
+A look built to match something real (a product they love, a finish, their own hardware) that the user says looks
+wrong or not right is judged against the real thing, not against memory. Guessing a new number from their words is how
+a finish goes from "plastic" to "way too dark" and back.
+
+1. **Ask first, in one line:** "May I look up photos of <the thing> to measure against?" Name the thing as they did.
+   Nothing is searched before a yes; without one, ask what's off and work from their words.
+2. **Gather the real thing's views** in the order of [image-sources.md](image-sources.md): the maker's official
+   product images first, then reviews with their own photos, then openly licensed photos (Wikimedia Commons), only for
+   the angles still missing. Want the whole top, the angled view, the side, and a close-up of the finish at an angle
+   where the light shows its grain or brushing. Show them from their sources; a picture is saved to disk only with the
+   user's OK, and never into the project's public files.
+3. **Read the finish from the close-up before measuring:** brushed (fine lines one way, highlights stretched across
+   them), grained or bead-blasted (an even fine speckle, no direction), satin, gloss, painted, anodized. Pick the
+   finish in `finishes.json` that matches, and say why in a line.
+4. **Measure it in every view:** the panel's brightness and its falloff in the top, angled, side and back views, read
+   from the photos at those angles, against the live preview's four views (`look_views.js`). Fit the finish's
+   roughness and the setup's light to those numbers, never brighter "to look right".
+5. **Show it beside the photos,** same angle and size, and say which numbers moved. The user's word decides; log it.
+

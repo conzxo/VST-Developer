@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = join(root, 'skills/look');
 const ref = (f) => readFileSync(join(dir, 'reference', f), 'utf8');
 const PAGES = ['method.md', 'fix-history.md', 'kit.md', 'instrument.md', 'study-a-reference.md', 'study-examples.md',
-               'reference-hunt.md', 'style-profile.md', 'checks.md'];
+               'reference-hunt.md', 'style-profile.md', 'checks.md', 'styles-from-references.md'];
 
 test('look passes the skill shape check, with the brief\'s trigger', () => {
   const s = readSkill(dir);
@@ -101,4 +101,50 @@ test('studio hands the look to look', () => {
   const handoff = readFileSync(join(root, 'skills/studio/reference/handoff.md'), 'utf8');
   assert.match(handoff, /\|\s*`look`\s*\|/);
   assert.ok(existsSync(join(root, 'skills/look/SKILL.md')));
+});
+
+// The owner, 2026-12-05: "ask a user if they claim that the ui doesn't look good or right to look up reference images
+// of what they are building for measuring for peak accuracy".
+test('a look the user calls wrong: ask to look up photos of the real thing, then measure them', () => {
+  const b = readSkill(dir).body;
+  const line = b.split('\n- ').find((l) => /looks? wrong/i.test(l) && /look up/i.test(l));
+  assert.ok(line, 'a bullet for a look the user calls wrong');
+  assert.match(line, /ask/i);
+  assert.match(line, /yes/i);
+  assert.match(line, /reference-hunt\.md/);
+  const page = ref('reference-hunt.md');
+  const i = page.indexOf('## When the user says it looks wrong');
+  assert.ok(i >= 0, 'the hunt page has the section');
+  const s = page.slice(i);
+  assert.match(s, /May I look up/, 'the question, asked first');
+  assert.match(s, /close-up/i, 'a close-up of the finish');
+  assert.match(s, /every view|four views/i, 'measured in every view');
+  assert.match(s, /saved?\b[^.]*only/i, 'nothing saved without the OK');
+});
+
+test('styles from references: the page gives the steps and the tool', () => {
+  const p = ref('styles-from-references.md');
+  for (const w of ['styles.mjs" new', 'styles.mjs" check', 'styles.mjs" list', 'styles.mjs" promote', 'May I look up photos', 'patterns',
+                   'maker', 'measured', 'read', 'private', '## Gotchas']) assert.ok(p.includes(w), w);
+  assert.ok(!/—/.test(p), 'an em dash');
+  assert.ok(p.split('\n').length <= 60, `${p.split('\n').length} lines`);
+});
+
+test('the skill lists the user\'s styles when picking a look', () => {
+  const b = readSkill(dir).body;
+  assert.ok(b.includes('reference/styles-from-references.md'), 'a bullet for the page');
+  assert.ok(b.includes('styles.mjs" list'), 'styles list when picking the closest');
+});
+
+test('study step 7: patterns carry over, positions never do', () => {
+  const step7 = ref('study-a-reference.md').match(/\n7\. [\s\S]*?(?=\n8\. )/)[0];
+  assert.match(step7, /patterns carry over/i);
+  for (const w of ['exact positions', 'names', 'logos', 'artwork']) assert.ok(step7.includes(w), w);
+});
+
+test('the styles tool is called from the plugin, not the user\'s project', () => {
+  const call = '"${CLAUDE_PLUGIN_ROOT}/bin/styles.mjs"';
+  assert.ok(ref('styles-from-references.md').includes(call));
+  assert.ok(readSkill(dir).body.includes(call));
+  assert.ok(!/node bin\/styles\.mjs/.test(ref('styles-from-references.md') + readSkill(dir).body), 'a relative call');
 });

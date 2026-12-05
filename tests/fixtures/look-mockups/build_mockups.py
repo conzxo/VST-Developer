@@ -24,6 +24,9 @@ import sys
 from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "kit", "look"))
+import blender_finish  # noqa: E402
+import finishes  # noqa: E402
 S = 0.0005            # meters per CSS px
 WIN = (720, 420)      # the window, CSS px; each build reads its page's own size
 FONTS = "/System/Library/Fonts/Supplemental"
@@ -84,7 +87,7 @@ SPECS = {
     # knobs with white pointer lines in both; an oscilloscope behind glass.
     "alder-silver": dict(
         title="ALDER", subtitle="Mono synth", font="Futura.ttc",
-        colors=dict(panel=("#dfe2e5", 0.65, 1), hood=("#3a3c40", 0.55, 1), plate_ink=("#e6e7e8", 0.6), lcd=("#08090a", 0.4), grid=("#1c1f22", 0.6), ink=("#1e2124", 0.6),
+        colors=dict(panel={"finish": "bead-blasted-aluminum", "hex": "#dfe2e5"}, hood=("#3a3c40", 0.55, 1), plate_ink=("#e6e7e8", 0.6), lcd=("#08090a", 0.4), grid=("#1c1f22", 0.6), ink=("#1e2124", 0.6),
                     trace=("#e8f1ff", 0.4, 0, 0, 1.4), heading=("#1e2124", 0.55), rule=("#55595e", 0.6),
                     knob=("#151618", 0.45), collar=("#151618", 0.4), cap=("#1b1c1e", 0.35), line=("#f2f2ee", 0.5),
                     bezel=("#111214", 0.4), white=("#f2f1ec", 0.16, 0, 1.0), black=("#121315", 0.14, 0, 1.0),
@@ -109,7 +112,11 @@ def lin(hexs):
 
 
 def material(name, spec):
-    """spec: (hex, roughness, metallic, clear coat, emission strength)."""
+    """spec: (hex, roughness, metallic, clear coat, emission strength), or a named finish:
+    {"finish": <finishes.json name>, "hex": <the color>, "part": <the part, "face" if left out>}."""
+    if isinstance(spec, dict):
+        f = finishes.finish(spec["finish"], spec.get("part", "face"), spec.get("hex"))
+        return blender_finish.make_material(name, f)
     hexs, rough, metal, coat, glow = (*spec, 0, 0, 0)[:5]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -563,8 +570,12 @@ def build(name):
     for o in bpy.context.scene.objects:
         if o not in CUTTERS:
             o.select_set(True)
+            # A finish with a map (brushing, grain, wood) needs UVs along the part, and tangents in the export.
+            if o.type == "MESH" and any(s.material and s.material.get("finish_map") for s in o.material_slots):
+                blender_finish.prepare(o)
     bpy.ops.export_scene.gltf(filepath=os.path.join(out, "model.glb"), export_format="GLB", use_selection=True,
-                              export_apply=True, export_yup=True, export_cameras=False, export_lights=False)
+                              export_apply=True, export_yup=True, export_cameras=False, export_lights=False,
+                              export_tangents=True)
     with open(os.path.join(out, "controls.json"), "w") as f:
         json.dump({"controls": controls}, f, indent=1)
         f.write("\n")

@@ -9,7 +9,7 @@ import { NEEDS_NUMPY, py, pyCode } from './helpers/python.mjs';
 // The tiling maps the finishes and screens use (kit/look/maps/), made by make_maps.py: generated, never downloaded.
 const look = fileURLToPath(new URL('../kit/look', import.meta.url));
 const make = join(look, 'make_maps.py');
-const TILING = ['brushed', 'stipple', 'grain', 'wood', 'wood_n', 'grid_lcd', 'grid_oled', 'mesh_vfd'];
+const TILING = ['brushed', 'blasted', 'stipple', 'grain', 'wood', 'wood_n', 'grid_lcd', 'grid_oled', 'mesh_vfd'];
 const ALL = [...TILING, 'halo'];
 const tmp = () => {
   const d = join(mkdtempSync(join(tmpdir(), 'maps-')), 'with space');
@@ -71,4 +71,28 @@ test('make_maps is deterministic, and the checked-in maps are a fresh run', { sk
 test('every finish map is a made map', () => {
   const F = JSON.parse(readFileSync(join(look, 'finishes.json'), 'utf8'));
   for (const [name, f] of Object.entries(F.finishes)) if (f.map) assert.ok(ALL.includes(f.map), `${name}: ${f.map}`);
+});
+
+test('the brushing is fine: brushed.png tilts its normals gently', { skip: NEEDS_NUMPY }, () => {
+  // At the first strength (6) the grain read as stripes and speckle in the viewer; about 0.9 reads as fine brushing.
+  const r = pyCode(`
+import numpy as np
+from PIL import Image
+n = np.asarray(Image.open(${JSON.stringify(join(look, 'maps', 'brushed.png'))}), float) / 255 * 2 - 1
+print(float(np.percentile(np.abs(n[..., 1]), 99)))`);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(Number(r.stdout) <= 0.4, `the steepest 1% tilt ${r.stdout}`); // strength 6 tilts about 0.9
+});
+
+test('blasted grain has no direction and tilts gently', { skip: NEEDS_NUMPY }, () => {
+  const b = stats(made()).blasted;
+  const ratio = b.energy_x / b.energy_y;
+  assert.ok(ratio > 0.8 && ratio < 1.25, `along X over along Y ${ratio}`);
+  const r = pyCode(`
+import numpy as np
+from PIL import Image
+n = np.asarray(Image.open(${JSON.stringify(join(look, 'maps', 'blasted.png'))}), float) / 255 * 2 - 1
+print(float(np.percentile(np.abs(n[..., :2]), 99)))`);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(Number(r.stdout) <= 0.4, `the steepest 1% tilt ${r.stdout}`);
 });

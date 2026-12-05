@@ -20,6 +20,7 @@
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#whats-new">What's new</a> ·
   <a href="#whats-in-it">What's in it</a> ·
   <a href="#how-vst-developer-works">How it works</a> ·
   <a href="#commands">Commands</a> ·
@@ -45,14 +46,46 @@ a product photo, every task planned test-first, and a progress report that says 
 **Status: early.** The front door and the look are here. The sound, accuracy, clone, ship and store skills come in
 later releases.
 
+## What's new
+
+The changes that alter how you work the most, newest first.
+
+- **Styles from your references.** Give the `look` skill photos of a product, or let it look some up after asking you,
+  and it writes one style file: layout as patterns, faceplate, panels, knobs and knob heads, switches, buttons,
+  sliders, keybed, screens and menus, LEDs, depth, textures, materials and sizes, each fact marked as from the maker,
+  measured, or read from a photo. Styles stay private in your library and every later plugin can build to them;
+  `bin/styles.mjs promote` ships a cleaned copy (no names, logos or links) only when you say so.
+- **"It doesn't look right" gets measured.** When you say a look is off and it's modeled on something real, the skill
+  asks whether it may look up photos of that thing, then fits the finish and light to the numbers instead of guessing.
+- **Official product images first.** When the `look` skill studies a real product it gathers the maker's own images
+  and manual first, and goes to other photos only for the angles still missing.
+- **Studio light that suits the material.** Five neutral lighting setups (pedal-top, clean-product, glossy-plastic,
+  soft-studio, dark-stage), each a brightness and shape, never a color, chosen per look so metal never reads white or
+  black at an angle.
+- **Named finishes.** Sixteen real finishes (bead-blasted and brushed aluminum, chrome, brass, soft-touch rubber,
+  piano gloss, oiled wood and more) with measured metal colors and seamless grain maps, each listing the parts it
+  suits.
+
 ## Quick start
 
-In Claude Code:
+```bash
+npx github:conzxo/VST-Developer
+```
+
+That runs one Claude Code command for you, and shows it first. To run it yourself instead:
+
+```bash
+claude plugin install vst-developer --marketplace conzxo/VST-Developer --scope user
+```
+
+Or, inside Claude Code:
 
 ```
 /plugin marketplace add conzxo/VST-Developer
 /plugin install vst-developer@vst-developer
 ```
+
+To remove it: `npx github:conzxo/VST-Developer --uninstall`. Start a new session after installing.
 
 Or try it for one session from a copy of this folder:
 
@@ -69,10 +102,11 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
   project, writes a short design before any code, plans every task test-first, and keeps a progress report.
 - **`look`**, the plugin's look, made the way real hardware is photographed: it starts from your taste, studies your
   reference (or hunts for references when you only describe the look), builds in 3D, and checks alignment,
-  AI-looking patterns, light and metal before showing you anything.
+  AI-looking patterns, light and metal before showing you anything. It also turns references into private styles
+  you can reuse in every plugin.
 - **`fix`**, a bug-fixing method for plugin projects: search the project's fix log first, reproduce on the path that
   ships, measure before guessing, test your own fix before Claude's theory, and log what was tried.
-- **The look kit** (`kit/look/`): the studio light, a live 3D preview that works offline, a plugin window that shows
+- **The look kit** (`kit/look/`): the studio light and its five setups, sixteen named finishes, a live 3D preview that works offline, a plugin window that shows
   it (iPlug2), the checks, a demo pedal and a playable keyboard instrument.
 
 ## How VST Developer works
@@ -86,6 +120,8 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
   reference in numbers, and catch the patterns that make a UI look made by AI.
 - **Your taste, remembered.** A style profile keeps the looks you've said yes and no to, so the next plugin starts
   from them. It's one file, made only after you say yes.
+- **Your references, reused.** Styles made from references live in a private library beside the profile. The skill
+  lists them with the shipped styles when it picks a look, and one ships with the plugin only on your word.
 - **Organized projects.** A handbook, a status table out of 100, design and plan templates, a changelog, session
   logs, a fix log and a preferences file, and a progress page you can open.
 
@@ -99,6 +135,10 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
 | `node bin/serve-look.mjs <project>/look` | Serves the live 3D preview, on this machine only. |
 | `node bin/style-profile.mjs create --yes` | Makes your style profile (the `look` skill asks first). |
 | `node bin/contact-sheet.mjs <candidates.json> <project>` | Writes one round of a reference hunt as a page. No image is saved. |
+| `node bin/styles.mjs new <slug> --title "<title>"` | Starts a private style from references (asks once before making the library). |
+| `node bin/styles.mjs check <slug>` | Names anything missing: a section, the names to strip, where a fact came from, positions in the layout. |
+| `node bin/styles.mjs list` | Your private styles, then the shipped ones. |
+| `node bin/styles.mjs promote <slug> --as <plain-slug> --title "<plain title>"` | Ships a cleaned copy; writes nothing if a name survives. |
 
 ## Tests
 
