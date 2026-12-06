@@ -67,6 +67,11 @@ test('a reference file named in the body that does not exist is a problem', () =
   assert.ok(problems(GOOD, []).some((p) => /reference\/notes\.md/.test(p)));
 });
 
+test('a reference file in a subfolder that does not exist is a problem', () => {
+  const text = GOOD.replace('reference/notes.md', 'reference/notes.md and reference/deep/page.md');
+  assert.ok(problems(text).some((p) => /reference\/deep\/page\.md/.test(p)));
+});
+
 const skillsDir = fileURLToPath(new URL('../skills', import.meta.url));
 test("every shipped skill passes the shape check", () => {
   if (!existsSync(skillsDir)) return;

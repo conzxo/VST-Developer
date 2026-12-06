@@ -85,6 +85,14 @@ test('check-tuning names a value without a source', async () => {
   assert.match(problems[0], /Tuning\.h:\d+: kX has no source/);
 });
 
+test('check-tuning takes a published source (a paper, schematic or patent) like the other three', async () => {
+  const { checkTuning } = await tuning();
+  const dir = engineCopy({});
+  writeFileSync(join(dir, 'src', 'Tuning.h'), `${readFileSync(join(dir, 'src', 'Tuning.h'), 'utf8')}\n`
+    + 'namespace kit { inline constexpr double kY = 3;  // published: a paper\'s value; waits on nothing\n}\n');
+  assert.deepEqual(checkTuning(dir), []);
+});
+
 test('check-tuning names a literal in the engine', async () => {
   const { checkTuning } = await tuning();
   const dir = engineCopy({ 'Foo.cpp': 'double f(double x) {\n  // 0.25 in a comment\n  const char* s = "1.5";\n  return x * 0.707 + 1.0 + 0.5 * 2.0f;\n}\n' });

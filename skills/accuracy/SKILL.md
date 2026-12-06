@@ -65,8 +65,27 @@ The failure names where to look: the worst spectrum bands (a filter), the worst 
 release stage), a level off at every band (a gain law), the cents (tuning). Fix the engine through the `sound` skill,
 test first, then run the same check again. When a fix doesn't land, the `fix` skill takes over.
 
+## 5. When to build and surface: don't hand the owner a pile of failures
+
+The owner should not audition possible failures in their DAW. So:
+
+- **Measure completely before surfacing.** Compare the plugin to the reference across every mode and control: a
+  responsiveness sweep (does each knob actually move the output?) and a character comparison (spectrum, envelope,
+  pitch, artifacts) against the reference. List every difference. Pull in research and demo-video references as needed.
+- **Fix every difference, test-first,** then re-measure. Keep going across however many sessions it takes; each session
+  drives toward a build worth testing and logs where it stands so the next one resumes cleanly.
+- **Build only when confident:** when the side-by-side measurements have converged, not merely when it compiles. Then
+  build the VST/AU, run the validators, deploy, and *only then* tell the owner to test in their DAW.
+
 ## Gotchas
 
+- **"Ready to test" means the measurements converged, not "it compiles" or a green `auval`.** Don't surface a build on
+  a compile alone: the owner's DAW time is spent only on a build you are confident matches the reference.
+- **A dark test probe makes a fine engine look broken.** A synthetic probe centred near ~230 Hz (a few guitar
+  harmonics) cannot reveal a bright effect and inflates every "too dark" gap. Probe with realistic brightness (many
+  harmonics + a noisy pick transient, centroid ~900 Hz+) before concluding the plugin is dark.
+- **Centroid/level can't see a modulation (chorus/"smear") control.** A control that moves texture, not tone, reads as
+  "dead" on a spectrum/level sweep. Add a signal-difference-vs-noon check so smear/modulation controls register.
 - **Never commit the original's renders.** They're its sound, not the plugin's. Keep them in an ignored folder, and
   check `git status` before every commit.
 - **A level match hides a spectrum miss.** Two sounds can be the same loudness with the wrong tone. Read the worst

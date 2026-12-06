@@ -12,7 +12,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const SKILLS = ['sound', 'accuracy'];
 const dir = (s) => join(root, 'skills', s);
 const pages = (s) => [join(dir(s), 'SKILL.md'),
-  ...(existsSync(join(dir(s), 'reference')) ? readdirSync(join(dir(s), 'reference')).map((f) => join(dir(s), 'reference', f)) : [])];
+  ...(existsSync(join(dir(s), 'reference'))
+    ? readdirSync(join(dir(s), 'reference'), { recursive: true }).filter((f) => f.endsWith('.md'))
+      .map((f) => join(dir(s), 'reference', f))
+    : [])];
 const text = (s) => pages(s).map((p) => readFileSync(p, 'utf8')).join('\n');
 
 test('both skills pass the skill check, with the brief\'s triggers', () => {
@@ -24,8 +27,9 @@ test('both skills pass the skill check, with the brief\'s triggers', () => {
     assert.ok(gotchas.split('\n').filter((l) => /^- /.test(l)).length >= 3, s);
   }
   assert.equal(readSkill(dir('sound')).description, 'Builds a plugin\'s engine to be real-time safe and sound right. '
-    + 'Use when writing or changing DSP, the audio thread, parameters, presets loading, MIDI or tempo handling, or '
-    + 'when a plugin glitches, clicks, drops out or uses too much CPU.');
+    + 'Use when writing or changing DSP, the audio thread, parameters, presets loading, MIDI or tempo handling, '
+    + 'researching how a DSP technique or a hardware unit works, or when a plugin glitches, clicks, drops out or uses '
+    + 'too much CPU.');
   assert.equal(readSkill(dir('accuracy')).description, 'Proves a plugin matches what it models, in numbers. Use when '
     + 'comparing a plugin to the original hardware or software, measuring a filter or curve, scanning presets for '
     + 'clicks, checking a cleanup changed nothing, ordering missing features, or validating a build before release.');
@@ -33,7 +37,7 @@ test('both skills pass the skill check, with the brief\'s triggers', () => {
 
 test('every reference page a skill links exists', () => {
   for (const s of SKILLS) {
-    for (const [, page] of text(s).matchAll(/reference\/([\w-]+\.md)/g)) {
+    for (const [, page] of text(s).matchAll(/reference\/([\w/-]+\.md)/g)) {
       assert.ok(existsSync(join(dir(s), 'reference', page)), `${s}: reference/${page}`);
     }
   }
@@ -90,9 +94,9 @@ test('the README lists the sound and accuracy skills and their commands', () => 
   for (const tool of ['add-kit.mjs', 'ab.py', 'scan.py', 'fit.py', 'null.py', 'census.py', 'validate.mjs']) {
     assert.ok(commands.some((row) => row.split('|')[1].includes(tool)), `no Commands row for ${tool}`);
   }
-  const first = section('What\'s new').split('\n- ')[1] ?? '';
-  assert.match(first, /engine kit/);
-  assert.match(first, /A\/B/);
+  const news = section('What\'s new');
+  assert.match(news, /engine kit/);
+  assert.match(news, /A\/B/);
   const status = readme.match(/\*\*Status:[^\n]*(\n[^\n]+)*/)?.[0] ?? '';
   assert.ok(status && !/sound|accuracy/i.test(status.split(/come|follow/)[1] ?? ''), status);
 });

@@ -1,16 +1,18 @@
 # The tuning file
 
-Every number the sound depends on that someone chose (by ear), measured, or read from the maker lives in
-`engine/src/Tuning.h`, in namespace `kit::tuning`:
+Every number the sound depends on that someone chose (by ear), measured, read from the maker or found in a published
+source lives in `engine/src/Tuning.h`, in namespace `kit::tuning`:
 
 ```cpp
 inline constexpr double kBypassFadeMs = 10;  // by ear: bypass crossfade, no click; waits on a listen in the DAW
 inline constexpr double kLevelMaxDb = 12;    // maker: the Level knob's top; waits on nothing
+inline constexpr double kChorusDelayMs = 3;  // published: BBD delay, docs/03-research/chorus.md; waits on the A/B
 ```
 
 Each line says:
 
-- **where it came from:** `by ear`, `measured` or `maker`;
+- **where it came from:** `by ear`, `measured`, `maker` (the maker's own manual, spec or schematic) or `published`
+  (a paper, patent or book, named in the block's research file in `docs/03-research/`; how: research.md);
 - **what it is,** in a few words;
 - **what it waits on:** what would settle it (a listen, a measurement, the manual). `waits on nothing` when it's
   settled.

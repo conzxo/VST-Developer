@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 conz
-// The tuning check: every value in src/Tuning.h says where it came from (by ear, measured or maker) and what it waits
-// on, and the engine's .cpp files hold no floating-point number but 0, 0.5, 1 and 2 (the rest belong in Tuning.h).
+// The tuning check: every value in src/Tuning.h says where it came from (by ear, measured, maker or published) and
+// what it waits on, and the engine's .cpp files hold no floating-point number but 0, 0.5, 1 and 2 (the rest belong in
+// Tuning.h).
 //   node check-tuning.mjs [engine folder]
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ALLOWED = new Set([0, 0.5, 1, 2]);
-const SOURCE = /\/\/.*\b(by ear|measured|maker)\b.*\bwaits on\b/;
+const SOURCE = /\/\/.*\b(by ear|measured|maker|published)\b.*\bwaits on\b/;
 const FLOAT = /(?<![\w.])(?:\d+\.\d*|\.\d+|\d+(?=[eE]))(?:[eE][+-]?\d+)?[fFlL]?(?![\w.])/g;
 
 // Comments and strings become spaces, so line numbers and columns stay where they were.
@@ -26,7 +27,8 @@ export function checkTuning(dir) {
   readFileSync(tuningPath, 'utf8').split('\n').forEach((line, i) => {
     const m = line.match(/constexpr\s+[\w:]+\s+(\w+)\s*=/);
     if (m && !SOURCE.test(line)) {
-      problems.push(`Tuning.h:${i + 1}: ${m[1]} has no source (say by ear, measured or maker, and what it waits on).`);
+      problems.push(`Tuning.h:${i + 1}: ${m[1]} has no source `
+        + '(say by ear, measured, maker or published, and what it waits on).');
     }
   });
   for (const f of readdirSync(src).filter((n) => n.endsWith('.cpp')).sort()) {

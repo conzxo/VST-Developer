@@ -1,6 +1,6 @@
 ---
 name: sound
-description: "Builds a plugin's engine to be real-time safe and sound right. Use when writing or changing DSP, the audio thread, parameters, presets loading, MIDI or tempo handling, or when a plugin glitches, clicks, drops out or uses too much CPU."
+description: "Builds a plugin's engine to be real-time safe and sound right. Use when writing or changing DSP, the audio thread, parameters, presets loading, MIDI or tempo handling, researching how a DSP technique or a hardware unit works, or when a plugin glitches, clicks, drops out or uses too much CPU."
 allowed_tools:
   - Read
   - Write
@@ -8,6 +8,9 @@ allowed_tools:
   - Glob
   - Grep
   - Bash
+  - WebSearch
+  - WebFetch
+  - Agent
 ---
 
 # Sound
@@ -47,10 +50,24 @@ Each one, why it holds and how it's checked: reference/rules.md.
 11. Note-reactive features work from the audio too, not only from routed MIDI.
 12. It works as an effect on any source: another plugin, a recording, a hardware input.
 
-## 3. The tuning file
+## 3. Research the DSP first
 
-Every value chosen by ear, measured, or given by the maker sits in `engine/src/Tuning.h`, one per line, saying where
-it came from and what would settle it. The code uses the names, never the numbers. Run the check after every change:
+Before writing a DSP block (an oscillator, filter, saturator, delay, chorus, reverb, compressor detector, or anything
+modeled on a real unit), find out how the best do it:
+
+1. Read reference/dsp/README.md and the project's `docs/03-research/`. What's there isn't researched again.
+2. For the blocks still missing, ask the user one question before any research: which blocks, that each gets its own
+   research agent reading papers and manuals on the web, and about how long (15 to 30 minutes for all of them at once).
+3. On a yes, start one subagent per block, all at once, each with the brief in reference/research.md. Each writes
+   `docs/03-research/<block>.md`. On a no, build from what's known, mark its values `by ear`, and say so in the report.
+4. Check before trusting: open the source behind every value bound for the tuning file. Values go in as `published` or
+   `maker`; the file's "How to prove it" becomes the block's first failing rig tests.
+
+## 4. The tuning file
+
+Every value chosen by ear, measured, given by the maker or published sits in `engine/src/Tuning.h`, one per line,
+saying where it came from and what would settle it. The code uses the names, never the numbers. Run the check after
+every change:
 
 ```bash
 node engine/check-tuning.mjs
@@ -59,7 +76,7 @@ node engine/check-tuning.mjs
 The format, the four numbers the code may still write, and how a value goes from "by ear" to "measured":
 reference/tuning.md.
 
-## 4. Test first, with the rig
+## 5. Test first, with the rig
 
 Every change starts as a failing test in `engine/tests/`, driving the engine through the `Rig`: controls, MIDI and
 host time on their exact frames, any block size, with the output kept. Any allocation inside `process()` fails the
@@ -74,7 +91,7 @@ test. Every engine keeps:
 cmake -S engine -B engine/build && cmake --build engine/build && engine/build/kit_engine_tests
 ```
 
-## 5. Done means
+## 6. Done means
 
 The engine's tests pass, the tuning check passes, and the plugin builds. Then it's listened to in a DAW, and the report
 says which of those happened. A check passing is not the same as it sounding right.
@@ -93,3 +110,5 @@ says which of those happened. A check passing is not the same as it sounding rig
   wave's peak, where the dry and wet signals are furthest apart.
 - **A Release build can remove an allocation test's own allocation.** The compiler drops a `new` whose result is
   never used. Store it somewhere `volatile` so the guard really sees it.
+- **A research file can be confidently wrong.** A number with a real-looking citation may come from the wrong model,
+  revision or paper. Open the source behind every value before it enters the tuning file, and let the rig test decide.

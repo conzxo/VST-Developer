@@ -50,6 +50,12 @@ store skills come in later releases.
 
 The changes that alter how you work the most, newest first.
 
+- **DSP researched before it's written.** Before the `sound` skill writes a filter, oscillator, saturator or any block
+  modeled on real gear, it asks you once, then sends one research agent per block, all at once, to read papers,
+  manuals and schematics. Each brings back a file with the values, their sources and the tests that prove them; the
+  skill checks the sources before any number enters the engine. A DSP reference of nine pages, each from primary
+  sources with rig tests to pass, covers oversampling, oscillators, filters, saturation, delay lines, chorus and
+  bucket-brigade delay, reverb, dynamics, and smoothing and latency.
 - **An engine that can't glitch, and a match proved in numbers.** The new `sound` skill starts every plugin's engine
   from the engine kit: plain C++ whose test rig fails on any memory allocation in the audio thread, with a ten-minute
   seeded soak, a CPU budget, click tests on every switch, and one tuning file where every by-ear value says where it
@@ -111,9 +117,9 @@ Then describe the plugin you want: "a tape delay with a warm vintage look", "an 
   reference (or hunts for references when you only describe the look), builds in 3D, and checks alignment,
   AI-looking patterns, light and metal before showing you anything. It also turns references into private styles
   you can reuse in every plugin.
-- **`sound`**, the plugin's engine: started from the engine kit, built test-first, and kept safe for the audio thread
-  (no allocation, lock or file access while it plays), with no clicks on any switch and every by-ear value in one
-  tuning file.
+- **`sound`**, the plugin's engine: each DSP block researched first from papers and manuals (with your yes), started
+  from the engine kit, built test-first, and kept safe for the audio thread (no allocation, lock or file access while
+  it plays), with no clicks on any switch and every chosen value in one tuning file with its source.
 - **`accuracy`**, proof the plugin matches what it models: an A/B against the original, fitted filters and knob
   curves, a click scan of every preset, null tests for cleanups, a feature census, and the validators on every build.
   Listening in a DAW comes last, and is reported apart from the checks.
