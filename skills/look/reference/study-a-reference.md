@@ -28,6 +28,6 @@ hardware) gets this much study before anything is built. Worked examples: study-
 8. **Keep what was learned.** Each round's feedback, its cause and its fix go in the user's fix log and preferences, and
    what they liked or turned down in the style profile, so the next round doesn't repeat it.
 
-For a photoreal instrument, the bar to beat is in [the UI style docs](ui/README.md): eleven finished instruments
+For a photoreal instrument, the bar to beat is in [the UI style docs](ui/README.md): twelve finished instruments
 written up in depth, each with its measured colors, light, layout and assets. Find the one nearest the reference and
 read it alongside these steps.

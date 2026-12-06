@@ -1,0 +1,124 @@
+{
+  "controls": [
+    {
+      "id": "knob_1",
+      "node": "knob_1",
+      "kind": "knob",
+      "param": 0
+    },
+    {
+      "id": "knob_2",
+      "node": "knob_2",
+      "kind": "knob",
+      "param": 1
+    },
+    {
+      "id": "knob_3",
+      "node": "knob_3",
+      "kind": "knob",
+      "param": 2
+    },
+    {
+      "id": "knob_4",
+      "node": "knob_4",
+      "kind": "knob",
+      "param": 3
+    },
+    {
+      "id": "knob_5",
+      "node": "knob_5",
+      "kind": "knob",
+      "param": 4
+    },
+    {
+      "id": "knob_6",
+      "node": "knob_6",
+      "kind": "knob",
+      "param": 5
+    },
+    {
+      "id": "knob_7",
+      "node": "knob_7",
+      "kind": "knob",
+      "param": 6
+    },
+    {
+      "id": "knob_8",
+      "node": "knob_8",
+      "kind": "knob",
+      "param": 7
+    },
+    {
+      "id": "knob_9",
+      "node": "knob_9",
+      "kind": "knob",
+      "param": 8
+    },
+    {
+      "id": "toggle_1",
+      "node": "toggle_1",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 9
+    },
+    {
+      "id": "toggle_2",
+      "node": "toggle_2",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 10
+    },
+    {
+      "id": "toggle_3",
+      "node": "toggle_3",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 11
+    },
+    {
+      "id": "toggle_4",
+      "node": "toggle_4",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 12
+    },
+    {
+      "id": "toggle_5",
+      "node": "toggle_5",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 13
+    },
+    {
+      "id": "toggle_6",
+      "node": "toggle_6",
+      "kind": "toggle",
+      "positions": 3,
+      "param": 14
+    },
+    {
+      "id": "footswitch_1",
+      "node": "footswitch_1",
+      "kind": "footswitch",
+      "param": 15
+    },
+    {
+      "id": "footswitch_2",
+      "node": "footswitch_2",
+      "kind": "footswitch",
+      "param": 16
+    },
+    {
+      "id": "led_1",
+      "node": "led_1",
+      "kind": "led",
+      "follows": "footswitch_1"
+    },
+    {
+      "id": "led_2",
+      "node": "led_2",
+      "kind": "led",
+      "follows": "footswitch_2"
+    }
+  ]
+}

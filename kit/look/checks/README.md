@@ -14,6 +14,8 @@ The Python checks need Python 3 with numpy and Pillow. Run them with `python3 -I
 | `rings.py` | Is there a dark ring around a switch? | `python3 -I rings.py render.png rings.json [--min-ratio 0.85]` |
 | `face_color.py` | Is the color right? | `python3 -I face_color.py render.png reference.png regions.json [--max-de 2.0]` |
 | `mirror_line.py` | Does a light setup keep lamps off what a flat panel mirrors, with a gradient there? | `python3 -I mirror_line.py ../studio/out/<setup>/studio_reflect.hdr [--ceiling 3] [--ratio 1.5]` |
+| `metal.py` | Does polished metal sit on a big flat part, where it reads as black glass? | `python3 -I metal.py model.glb [--min-rough 0.45] [--max-flat-mm2 400]` |
+| `closeup.py` | What does each kind of part look like close up? (Blender, headless; pictures to look at, no pass or fail) | `blender -b --factory-startup -noaudio -P closeup.py -- model.glb <out folder> [--parts knob_1] [--size 800] [--samples 32]` |
 | `align.mjs` | Is everything in line? | `node align.mjs layout.json [--threshold 1] [--scale 1,2]` |
 | `ai-tells.mjs` | Does it look made by AI? | `node ai-tells.mjs <folder or files> [--extra tells.json]` |
 | `page/check_viewer.js` | Does the live preview show the model right and send every control? | in the viewer's page: `(await import('../checks/page/check_viewer.js')).default()` |
@@ -31,6 +33,12 @@ The Python checks need Python 3 with numpy and Pillow. Run them with `python3 -I
   either side, and fails a lamp on it (brighter than 3 times the upper half's mean) or a flat wash (p90 under 1.5 times
   p10). Today's pedal studio fails the first by design: its key sits on the line, which is why a light metal panel goes
   white from the top under it.
+- **metal.py**: each material with metallic 0.5 or more, its roughness, and its largest flat patch: the biggest
+  connected area of its triangles lying in one plane, in mm². Many small parts in one plane (nine knob caps) are judged
+  one by one, not added up.
+- **closeup.py**: frames each part from the front left and above its own face, the part's bounding sphere filling the
+  frame, lit by `ViewConstants.h` (the fill for diffuse light, the room for what metal mirrors, the key) and toned with
+  Khronos PBR Neutral, as the viewer. By default one part of each kind: `knob_1`, `toggle_1`, `footswitch_1`, ...
 - **heights.py**: `{"panel": "mat_enclosure", "tops": {"knob_1": 16.0, "mat_knob_top": 15.8}}`. Each name is a part or a
   material in the model, and its height is in millimeters above the panel's top. The panel defaults to `mat_enclosure`.
 - **rings.py**: `[{"name": "toggle_1", "x": 512, "y": 300, "r": 40, "w": 12}]`, in the render's pixels. The ring from r to

@@ -7,7 +7,7 @@ const at = args.indexOf('--demo');
 const demo = at >= 0 ? args[at + 1] : undefined;
 const dir = args.find((a, i) => !a.startsWith('--') && (at < 0 || i !== at + 1));
 if (!dir || (at >= 0 && !demo)) {
-  console.error('Usage: node bin/add-look-kit.mjs <project folder> [--demo pedal|keyboard]');
+  console.error('Usage: node bin/add-look-kit.mjs <project folder> [--demo pedal|wedge|keyboard]');
   process.exit(2);
 }
 try {

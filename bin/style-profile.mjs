@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The user's style profile. Writes only the one file.
 //   node bin/style-profile.mjs create --yes [--file <path>]
-//   node bin/style-profile.mjs add --section look|feel|vibe|liked|rejected --topic <t> --text <t> --quote <q> [--source <url>] [--file <path>]
+//   node bin/style-profile.mjs add --section look|feel|vibe|liked|rejected|kept --topic <t> --text <t> --quote <q> [--source <url>] [--file <path>]
 //   node bin/style-profile.mjs show [--file <path>]
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';

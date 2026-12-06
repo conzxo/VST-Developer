@@ -17,7 +17,7 @@ const isBinary = (f) => readFileSync(f).subarray(0, 8192).includes(0);
 
 const fakeKit = () => {
   const kit = join(mkdtempSync(join(tmpdir(), 'kit-')), 'with space', 'look');
-  for (const d of ['studio', 'viewer', 'checks', 'demo', 'instrument', 'plugin-window']) {
+  for (const d of ['studio', 'viewer', 'checks', 'demo', 'instrument', 'wedge', 'plugin-window']) {
     mkdirSync(join(kit, d), { recursive: true });
     writeFileSync(join(kit, d, 'x.txt'), d);
   }
@@ -45,11 +45,13 @@ test('a demo adds its own folder and nothing of the other', () => {
   assert.ok(pedal.includes('demo/x.txt') && !pedal.some((f) => f.startsWith('instrument/')));
   const keys = addLookKit(project(), { kit, demo: 'keyboard' }).made;
   assert.ok(keys.includes('instrument/x.txt') && !keys.some((f) => f.startsWith('demo/')));
+  const wedge = addLookKit(project(), { kit, demo: 'wedge' }).made;
+  assert.ok(wedge.includes('wedge/x.txt') && !wedge.some((f) => /^(demo|instrument)\//.test(f)));
 });
 
 test('a missing project folder or an unknown demo is a plain error', () => {
   assert.throws(() => addLookKit(join(tmpdir(), 'nope-none-here'), { kit: fakeKit() }), /doesn't exist/);
-  assert.throws(() => addLookKit(project(), { kit: fakeKit(), demo: 'drum' }), /pedal or keyboard/);
+  assert.throws(() => addLookKit(project(), { kit: fakeKit(), demo: 'drum' }), /pedal, wedge or keyboard/);
 });
 
 test('the command line copies, says what it kept, and runs twice safely', () => {

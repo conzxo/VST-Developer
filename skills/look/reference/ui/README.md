@@ -1,6 +1,7 @@
 # The UI styles
 
-Eleven photoreal instrument UIs, written down in enough depth to rebuild their finish from words and numbers. Each is
+Twelve photoreal instrument UIs, written down in enough depth to rebuild their finish from words and numbers. Eleven
+are rendered plates; the twelfth, the wedge pedal, ships as a live 3D model the look kit can install. Each is
 a style a new plugin can be built to, not a product to copy: no picture ships with the suite, and none of the docs
 gives a product's name or a maker's wordmark. Every number in them was measured from the finished assets: plate and
 sprite sizes, frame counts, knob travel, positions as fractions of the plate, and colors sampled from the pixels.
@@ -11,7 +12,7 @@ for any photoreal UI: a new look is finished when it holds up next to these at 1
 
 ## Start here
 
-[The photoreal plate method](photoreal-plate-method.md): how all eleven are built (one rendered plate, a filmstrip
+[The photoreal plate method](photoreal-plate-method.md): how the eleven plates are built (one rendered plate, a filmstrip
 per moving part, sprites per key, live screens under glass, the layout and spec files, cards and hero shots), the
 numbers they share, and the checks that tell a finished UI from a drawn one.
 
@@ -30,6 +31,7 @@ numbers they share, and the checks that tell a finished UI from a drawn one.
 | [Cream desktop](cream-desktop.md) | Cream enamel desktop with navy racing stripes, cream and blue knobs, long raking shadows | 2,528 by 1,620 | 62 knobs from 4 pointer strips, 6 buttons, 5 LEDs, the knobs baked into the plate | none |
 | [Wood-cheek desktop](wood-cheek-desktop.md) | Large black desktop module between orange wood cheeks, grey wedge keys with red lamps, red segment readouts, red dot touch strips | 3,884 by 2,196 | 47 knobs, 39 keys, 3 octave readouts, 2 touch strips, one strip each | none |
 | [Black desktop module](black-desktop-module.md) | The same control kit in a smaller all-black case, the screen at the upper left | 3,886 by 2,125 | 30 knobs, 24 keys, 2 octave readouts, 2 touch strips | none |
+| [Wedge pedal with black cheeks](wedge-pedal.md) | A big glossy pedal sloping up to a tall back, thin matte black cheeks flush with the face, ribbed knobs with metal caps, paddle switches, rubber footswitches | a 3D model, 184 by 164 mm, `--demo wedge` | 9 knobs, 6 three-way switches, 2 footswitches, 2 LEDs, 2 DIP banks | none |
 
 ## How the look skill uses them
 

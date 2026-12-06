@@ -32,7 +32,7 @@ test('the index lists every style doc, and every doc it lists exists', () => {
   for (const f of linked) assert.ok(existsSync(join(dir, f)), `the index links ${f}, which is missing`);
   for (const f of styleDocs()) assert.ok(linked.includes(f), `the index leaves out ${f}`);
   assert.ok(linked.includes('photoreal-plate-method.md'), 'the index links the method');
-  assert.equal(styleDocs().length, 11);
+  assert.equal(styleDocs().length, 12);
 });
 
 test('a style promoted from references has the reference sections, in order, and no em dash', () => {

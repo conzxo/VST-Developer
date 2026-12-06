@@ -4,7 +4,7 @@ Everything a plugin needs to look like real hardware, in `kit/look/` of the suit
 under `look/`, and never overwrites a file that's there:
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|keyboard]
+node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|wedge|keyboard]
 ```
 
 | Folder or file | What it is | Needs |
@@ -16,6 +16,7 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|keyb
 | `checks/` | The scripts that measure the look (reference/checks.md). | Python with numpy and Pillow; Node |
 | `demo/` | A neutral pedal enclosure built by a Blender script, to see light, metal and shadows at once. | Blender 4.5 to rebuild |
 | `instrument/` | A 49-key keyboard instrument rendered as plates, with a page you can play. | Blender 4.5 to re-render |
+| `wedge/` | A big sloping pedal with thin matte black cheeks flush with the face, nine knobs, six 3-way switches, two footswitches: the wedge pedal style (`reference/ui/wedge-pedal.md`) as a model. | Blender 4.5 to rebuild |
 | `plugin-window/` | A demo plugin (standalone, VST3, AU) whose window is the preview page in the system web view. | the user's own iPlug2, CMake, Xcode |
 
 ## The commands
@@ -25,6 +26,8 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|keyb
 | Put the kit in | `node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>"` |
 | Serve the live preview | `node "${CLAUDE_PLUGIN_ROOT}/bin/serve-look.mjs" "<project>/look"`, then `http://127.0.0.1:8765/viewer/` |
 | Play the keyboard demo | the same server, then `http://127.0.0.1:8765/instrument/` |
+| Open the wedge pedal | the same server, then `http://127.0.0.1:8765/viewer/?look=/wedge/look.json` |
+| Rebuild the wedge pedal | `blender -b --factory-startup -noaudio -P look/wedge/make_wedge.py -- look/wedge/out` (`--color` sets the paint) |
 | Rebuild the demo pedal | `blender -b --factory-startup -noaudio -P look/demo/make_enclosure.py -- look/demo/out` (`--color` sets the paint) |
 | Render the keyboard's plates | `look/instrument/render.sh --half plates` (about 4 min a pass), or without `--half` for full size (25 to 30 min a pass) |
 | Make the studio light | `python3 -I make_studio.py` in `look/studio/`; to fit it to a reference photo, `measure_light.py`, then `fit_studio.py`, then `make_studio.py` again (its README has the steps) |

@@ -1,0 +1,7 @@
+{
+  "note": "The wedge pedal: open the viewer with ?look=<this file's path>. Paths are from this file's folder.",
+  "model": "out/wedge.glb",
+  "controls": "out/wedge.controls.json",
+  "materials": ["mat_enclosure", "mat_cheek", "mat_knob_body", "mat_knob_cap", "mat_chrome", "mat_lever", "mat_rubber"],
+  "targets": {}
+}

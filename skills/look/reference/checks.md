@@ -14,6 +14,8 @@ with `python3 -I`.
 | `heights.py` | `python3 -I heights.py model.glb measured.json [--tol-mm 0.2]` | a part stands too tall or too low above the panel | the part's height in the model, from the measured photo |
 | `rings.py` | `python3 -I rings.py render.png rings.json [--min-ratio 0.85]` | a dark ring around a switch | the occlusion pass and the switch's shading (fix-history.md, fix 6) |
 | `face_color.py` | `python3 -I face_color.py render.png reference.png regions.json [--max-de 2.0]` | the color is off by more than an eye sees side by side | the paint's color, sampled from the photo in linear light |
+| `metal.py` | `python3 -I metal.py model.glb [--min-rough 0.45] [--max-flat-mm2 400]` | polished metal on a big flat part: it mirrors the studio's dark side and reads as black glass | raise that material's roughness to 0.45 or more (0.5 is a safe satin), or make the metal part smaller (look-rules.md, rule 5) |
+| `closeup.py` | `blender -b --factory-startup -noaudio -P closeup.py -- model.glb <out folder> [--parts knob_1] [--size 800] [--samples 32]` | not a pass or fail: one picture per kind of part, close up in the studio's light, to look at | whatever the close-up shows: the grip, the cap, the edges, the nut under the part (look-rules.md, rule 7) |
 | `page/check_viewer.js` | in the viewer's page | the live preview shows the model wrong or a control doesn't send | the control's name in the model and in the controls file |
 
 The arguments and file formats are in the checks' own README.

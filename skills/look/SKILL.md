@@ -36,10 +36,14 @@ profile, ask once before making it: it lives outside the project. Make it only a
   they own): before changing a number, ask in one line, "May I look up photos of <the thing> to measure against?"
   Only on a yes, gather its views and a close-up of the finish, measure them, and fit the finish and light to the
   numbers (reference/reference-hunt.md, "When the user says it looks wrong"). Without a yes, ask what's off instead.
+- **A reference counts only for what the user points at** (its size, its layout, one part); if they don't say, ask
+  what it's for. The rest stays theirs. This and six more rules from real rounds: reference/look-rules.md.
 - **The user wants a style made from references** (everything about a product or photos, kept for every plugin they
   make): reference/styles-from-references.md. Styles stay private; one ships only on the user's word.
 - **A keyboard synth or instrument:** reference/instrument.md, and the kit's keyboard demo.
-- **Photoreal hardware quality:** reference/ui/README.md indexes eleven finished instrument styles, each
+- **A big pedal with many controls:** the wedge pedal style (reference/ui/wedge-pedal.md) and `--demo wedge`, a
+  sloping pedal with thin black cheeks and the kit's own knobs, switches and footswitches to start from.
+- **Photoreal hardware quality:** reference/ui/README.md indexes twelve finished instrument styles, each
   described in depth (materials and measured colors, light, layout, every asset);
   `node "${CLAUDE_PLUGIN_ROOT}/bin/styles.mjs" list` adds the user's own styles. Pick the closest, build to its numbers
   with the user's own design, and hold the result to it at 100 percent zoom.
@@ -55,7 +59,7 @@ when the user asks for one, under the same rules and checks.
 Put the kit in the project (it never overwrites):
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|keyboard]
+node "${CLAUDE_PLUGIN_ROOT}/bin/add-look-kit.mjs" "<project>" [--demo pedal|wedge|keyboard]
 node "${CLAUDE_PLUGIN_ROOT}/bin/serve-look.mjs" "<project>/look"
 ```
 
@@ -69,9 +73,11 @@ causes and the numbers that work. Change a number in `ViewConstants.h`, nowhere 
 Run the checks (reference/checks.md):
 - `align.mjs` on the layout, at more than one scale;
 - `ai-tells.mjs` on the UI code and strings, and the eye-only list on a screenshot;
-- the look checks that apply: luminance per material in four views, silhouette, heights, rings, face color.
+- the look checks that apply: luminance per material in four views, silhouette, heights, rings, face color, and
+  `metal.py` on the model (polished metal on a big flat part reads as black glass).
 
-Then a before / after sheet beside the reference, at the same angle and size, whole and at 2x and 4x close-ups.
+Then a before / after sheet beside the reference, at the same angle and size, whole and at 2x and 4x close-ups,
+and each kind of part close up (`checks/closeup.py`).
 
 ## 6. Report, then keep what was learned
 
@@ -80,7 +86,8 @@ eyes. Never call a look fixed on checks alone.
 
 Log each round: the user's feedback in their words, the cause, the fix, and what was rejected, in the project's fix
 log (`docs/07-logs/FIX-LOG.md`) and its preferences. What they liked or turned down goes in the style profile, quoted
-and dated (`bin/style-profile.mjs add`).
+and dated (`bin/style-profile.mjs add`). The user can't say what's off: one change at a time, each try one
+click away. A try they liked but not for this design: Kept for later (reference/look-rules.md).
 
 ## Gotchas
 
@@ -90,6 +97,8 @@ and dated (`bin/style-profile.mjs add`).
   front, and a smooth one glares on the strip over the keys; a rough one loses its shine, and satin metal under a
   clear coat reads as shiny plastic (owner, 2026-12-05). What worked: bare light metal (no coat) matched to the photo
   from the angled view, and a dark slot, not a sloped silver lip, over the keys.
+- **A drawn texture, a thick frame, one black.** Painted grain reads as a cartoon beside real materials; thick or
+  raised cheeks read as furniture; one black on every part reads cheap (reference/look-rules.md).
 - **Light added until it "looks bright".** Fit the light to the reference's shadows: their direction, softness and
   offset. Brightness alone makes clipart.
 - **Depth from tilting a flat layout.** A flat panel turned in 3D still reads flat. Depth comes from the build: tall

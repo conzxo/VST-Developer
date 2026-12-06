@@ -1,8 +1,8 @@
 # The look kit
 
 Everything a plugin needs to look like real hardware: the light, the live 3D preview, the plugin window that shows it,
-the checks, and two demos. The `look` skill puts it in your project's `look/` folder with
-`node <suite>/bin/add-look-kit.mjs <your project> [--demo pedal|keyboard]`. It never overwrites a file.
+the checks, and three demos. The `look` skill puts it in your project's `look/` folder with
+`node <suite>/bin/add-look-kit.mjs <your project> [--demo pedal|wedge|keyboard]`. It never overwrites a file.
 
 | Folder or file | What it is | Needs |
 |---|---|---|
@@ -14,6 +14,7 @@ the checks, and two demos. The `look` skill puts it in your project's `look/` fo
 | `viewer/` | The live preview page, with three.js bundled so it works offline. Serve it with `node <suite>/bin/serve-look.mjs look`. | a browser |
 | `checks/` | Scripts that measure the look: silhouettes, heights, luminance per material in four views, rings, color, alignment, AI tells. | Python with numpy and Pillow; Node for `align.mjs` and `ai-tells.mjs` |
 | `demo/` | A neutral pedal enclosure built by a Blender script, to see the light, metal and shadows at once. | Blender 4.5 to rebuild |
+| `wedge/` | A big sloping pedal with thin black cheeks and the kit's own knobs, switches and footswitches: the [wedge pedal style](../../skills/look/reference/ui/wedge-pedal.md) as a model. | Blender 4.5 to rebuild |
 | `instrument/` | A keyboard instrument built by a Blender script, rendered as plates, and a page you can play. | Blender 4.5 to re-render |
 | `plugin-window/` | A demo plugin (standalone, VST3, AU) that shows the preview page in the plugin's window. | your own copy of iPlug2, CMake, Xcode |
 

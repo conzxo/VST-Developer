@@ -1,7 +1,7 @@
 // The user's style profile (look, feel, vibe), one file kept across all their projects, outside any project.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, existsSync, readdirSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,16 +12,17 @@ const cli = fileURLToPath(new URL('../bin/style-profile.mjs', import.meta.url));
 const home = () => { const h = join(mkdtempSync(join(tmpdir(), 'profile-')), 'with space'); mkdirSync(h); return h; };
 const run = (h, args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', env: { ...process.env, HOME: h } });
 
-test('create makes the six sections once: true, then false', () => {
+test('create makes the seven sections once: true, then false', () => {
   const file = join(home(), 'deep', 'style-profile.md');
   assert.equal(createProfile(file, { date: '2026-12-04' }), true);
   const text = readFileSync(file, 'utf8');
-  for (const s of ['## Look', '## Feel', '## Vibe', '## Liked references', '## Rejected references', '## Replaced']) {
+  for (const s of ['## Look', '## Feel', '## Vibe', '## Liked references', '## Rejected references', '## Kept for later',
+                   '## Replaced']) {
     assert.ok(text.includes(s), s);
   }
   assert.equal(createProfile(file, { date: '2026-12-05' }), false);
   assert.equal(readFileSync(file, 'utf8'), text);
-  assert.deepEqual(readProfile(file), { look: [], feel: [], vibe: [], liked: [], rejected: [], replaced: [] });
+  assert.deepEqual(readProfile(file), { look: [], feel: [], vibe: [], liked: [], rejected: [], kept: [], replaced: [] });
 });
 
 test('a later entry on the same section and topic replaces the earlier, which moves to Replaced with the date', () => {
@@ -57,6 +58,20 @@ test('a quote with |, #, a newline and a URL round-trips unchanged, and so does 
   assert.equal(p.vibe[0].quote, '- warm\n- dusty');
   assert.equal(p.vibe[0].text, 'a "warm" room');
   assert.deepEqual(p.look, []);
+});
+
+test('a liked option kept for later goes in its own section, also in a profile made before that section', () => {
+  const file = join(home(), 'style-profile.md');
+  createProfile(file, { date: '2026-12-04' });
+  writeFileSync(file, readFileSync(file, 'utf8').replace('## Kept for later\n\n', ''));      // an older profile
+  assert.ok(!readFileSync(file, 'utf8').includes('## Kept for later'));
+  addEntry(file, { section: 'kept', topic: 'thin metal cheeks', text: 'satin aluminum plates 2.5 mm, roughness 0.5',
+                   quote: 'looks really good but maybe not for the pedal', date: '2026-12-06' });
+  const p = readProfile(file);
+  assert.deepEqual(p.kept.map((e) => [e.topic, e.quote]), [['thin metal cheeks',
+                                                              'looks really good but maybe not for the pedal']]);
+  const text = readFileSync(file, 'utf8');
+  assert.ok(text.indexOf('## Kept for later') < text.indexOf('## Replaced'));
 });
 
 test('an unknown section is refused', () => {

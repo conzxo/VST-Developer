@@ -22,6 +22,9 @@ file links to it.
 - **Vibe:** the user's own words for it.
 - **Liked references:** the picture link, its source, what they liked, the date.
 - **Rejected references:** what they disliked and why, the date.
+- **Kept for later:** a try the user liked but didn't use on that design, with the numbers to rebuild it, kept as a
+  template. Suggested again only when it would genuinely look very good on the UI being designed, in one line with
+  why; never pushed, never applied unasked (look-rules.md, rule 2).
 - **Replaced:** earlier choices a later one replaced, each with the date it was replaced.
 
 ## When it's read and written
