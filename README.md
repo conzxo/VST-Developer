@@ -42,6 +42,12 @@ a product photo, every task planned test-first, and a progress report that says 
   <img src="assets/renders/alder-black.png" alt="Alder in black: the same mono synth with an amber oscilloscope, arrow and hold buttons, between wooden end cheeks" width="49%">
 </p>
 <p align="center"><sub>Three test instruments the <code>look</code> skill built in 3D and lit in its studio, captured from the live preview.</sub></p>
+<p align="center">
+  <img src="assets/renders/retrograde.png" alt="Retrograde, a pale blue pedal: six knurled silver knobs, three toggle switches, two footswitches and a center toggle" width="25%">
+  <img src="assets/renders/tone.png" alt="TONE, a white pedal: six knurled black knobs, a clock ring of sample rates, three toggles and two footswitches" width="25%">
+  <img src="assets/renders/artifacts.png" alt="Artifacts, a wide white wedge pedal: nine black knobs, a 3-way switch under six of them, two footswitches and thin black cheeks" width="47%">
+</p>
+<p align="center"><sub>Retrograde, TONE and Artifacts: the author's own pedals, made in 3D the way the <code>look</code> skill teaches (Artifacts gave it the wedge pedal style), shown from the live preview's angled view.</sub></p>
 
 **Status: early.** The front door, the look, the sound engine and the accuracy checks are here. The clone, ship and
 store skills come in later releases.
